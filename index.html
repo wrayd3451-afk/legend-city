@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legend City RP | ليجند ستي</title>
+<meta name="claude:search" content="موقع سيرفر رول بلاي Legend City (LC) على البلايستيشن، بتصميم داكن أحمر. فيه خطوات البداية، أنظمة المدينة، القطاعات LSPD و SOC و SCRAP، خريطة سيطرة تفاعلية، أسعار المتجر، وأكواد راديو الشرطة مع بحث.">
+<meta name="description" content="ليجند ستي — سيرفر رول بلاي GTA على البلايستيشن. بنك، عصابات، سيطرة على المناطق، شرطة LSPD و SOC، وأكثر.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Legend City RP | ليجند ستي">
+<meta property="og:description" content="سيرفر رول بلاي GTA على البلايستيشن — ادخل وعيش القصة.">
+<meta property="og:image" content="banner.jpg">
+<link rel="icon" href="crown.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/900.css">
+<style>
+:root{--bg:#0a0a0c;--bg2:#121216;--card:#16161b;--line:#26262d;--red:#e3242b;--red2:#ff4d4d;--dim:#a3a3ad;--gold:#f2c14e;--silver:#c9ced8;--green:#3ddc84}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1150px,92%);margin-inline:auto}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,10,12,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:1px}
+.logo b{color:var(--red);text-shadow:0 0 18px rgba(227,36,43,.6)}
+.logo img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.links{display:flex;gap:4px}
+.links a{padding:8px 12px;border-radius:10px;font-size:14.5px;color:#ddd;font-weight:700;transition:.2s}
+.links a:hover{background:rgba(227,36,43,.15);color:#fff}
+.burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+@media(max-width:900px){.links{position:fixed;top:64px;inset-inline:0;flex-direction:column;background:rgba(10,10,12,.97);padding:10px 4%;border-bottom:1px solid var(--line);display:none}
+.links.open{display:flex}.links a{padding:12px;font-size:16px}.burger{display:block}}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:url(banner.jpg) center/cover;opacity:.55;transform:scale(1.08);animation:drift 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(10,10,12,.2),rgba(10,10,12,.92) 70%),linear-gradient(180deg,transparent 60%,var(--bg))}
+@keyframes drift{to{transform:scale(1.15) translateX(-2%)}}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:30px;border:1px solid rgba(227,36,43,.5);background:rgba(227,36,43,.12);font-size:14px;font-weight:700;margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(64px,15vw,150px);font-weight:900;line-height:1;letter-spacing:4px;text-shadow:0 0 50px rgba(227,36,43,.55)}
+.hero h1 span{color:var(--red)}
+.hero h2{font-size:clamp(20px,4.5vw,32px);font-weight:900;margin-top:10px;letter-spacing:8px;color:#eee}
+.hero p{max-width:640px;margin:18px auto 0;color:#cfcfd6;font-size:clamp(15px,3.6vw,18px)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:14px;font-weight:900;font-size:16px;transition:.25s;border:1px solid transparent;cursor:pointer}
+.btn.red{background:linear-gradient(135deg,var(--red),#a4121a);box-shadow:0 10px 30px rgba(227,36,43,.35)}
+.btn.red:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(227,36,43,.5)}
+.btn.ghost{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+.btn.ghost:hover{border-color:var(--red)}
+.stats{display:flex;justify-content:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+.stat{min-width:150px;padding:14px 22px;border-radius:16px;background:rgba(22,22,27,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:28px;font-weight:900}
+.stat small{color:var(--dim);font-size:13px}
+.stat .on{color:var(--green)}
+/* sections */
+section{padding:90px 0;position:relative}
+section.alt{background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg))}
+.head{text-align:center;margin-bottom:44px}
+.head small{color:var(--red);font-weight:900;letter-spacing:4px;font-size:13px}
+.head h3{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.3}
+.head p{color:var(--dim);max-width:620px;margin:8px auto 0}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{border-color:rgba(227,36,43,.55);transform:translateY(-3px)}
+.card .ic{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(227,36,43,.12);border:1px solid rgba(227,36,43,.3);margin-bottom:14px}
+.card h4{font-size:19px;font-weight:900;margin-bottom:6px}
+.card p,.card li{color:var(--dim);font-size:14.5px}
+.card ul{list-style:none;margin-top:6px}
+.card li:before{content:"• ";color:var(--red)}
+/* steps */
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.step{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px 20px;position:relative}
+.step:before{content:counter(s);position:absolute;top:-16px;right:20px;width:40px;height:40px;border-radius:12px;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;box-shadow:0 6px 18px rgba(227,36,43,.45)}
+.step h4{font-weight:900;font-size:18px;margin:8px 0 4px}
+.step p{color:var(--dim);font-size:14.5px}
+/* sectors */
+.sector{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 22px}
+.sector .badge{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:14px;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 70%)}
+.sector .badge img{width:120px;height:120px;object-fit:contain}
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:900;margin-bottom:8px}
+.ranks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.ranks span{font-size:12px;padding:3px 10px;border-radius:8px;background:#1f1f26;border:1px solid var(--line);color:#ddd;direction:ltr}
+/* map */
+.mapbox{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.mapbox{grid-template-columns:1fr}}
+.map{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.map img{width:100%;filter:saturate(.9) brightness(.85)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:3px solid #fff;cursor:pointer;transition:.2s;box-shadow:0 0 0 4px rgba(0,0,0,.35)}
+.pin:hover,.pin.on{transform:translate(-50%,-50%) scale(1.35);z-index:3}
+.pin.gold{background:var(--red)}.pin.silver{background:#ff8a00}.pin.normal{background:#22c55e}
+.tip{position:absolute;z-index:5;min-width:170px;background:rgba(14,14,18,.95);border:1px solid var(--red);border-radius:14px;padding:10px 14px;font-size:14px;transform:translate(-50%,calc(-100% - 18px));pointer-events:none;display:none;text-align:center}
+.tip b{display:block;font-size:16px}
+.tip small{color:var(--dim);direction:ltr;display:block}
+.tiers{display:grid;gap:10px}
+.tier{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.tier div{flex:1}.tier b{font-size:16px}.tier small{display:block;color:var(--dim)}
+.tier .v{font-weight:900;font-size:18px;direction:ltr}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.fact b{display:block;font-size:22px;font-weight:900;color:var(--red2);direction:ltr}
+.fact small{color:var(--dim);font-size:13px}
+.safe{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.safe span{font-size:13px;padding:5px 12px;border-radius:20px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.35);color:#bff5d6}
+/* shop */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{font-family:inherit;font-weight:900;font-size:15px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#ddd;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.item{padding:0;display:flex;flex-direction:column}
+.item .pic{height:180px;background:#0f0f13;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.item .pic img{width:100%;height:100%;object-fit:cover}
+.item .pic.contain img{object-fit:contain;padding:18px;width:auto;max-height:100%}
+.item .pic.emoji{font-size:70px}
+.item .in{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item h4{font-size:17px;margin:0}
+.item .price{font-weight:900;color:var(--green);direction:ltr;white-space:nowrap}
+.item .note{padding:0 18px 16px;color:var(--dim);font-size:13.5px;margin-top:-8px}
+.shop{display:none}.shop.on{display:grid}
+/* codes */
+.search{display:flex;justify-content:center;margin-bottom:18px}
+.search input{width:min(420px,100%);font-family:inherit;font-size:16px;padding:13px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:#fff;outline:none}
+.search input:focus{border-color:var(--red)}
+.codes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.code{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.code .k{min-width:72px;height:52px;border-radius:12px;background:rgba(227,36,43,.14);border:1px solid rgba(227,36,43,.4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;direction:ltr;color:var(--red2)}
+.code b{font-size:16px}.code small{display:block;color:var(--dim);font-size:13px}
+.code .say{color:#cfcfd6;font-size:12.5px;margin-top:2px}
+.code.star .k{background:rgba(242,193,78,.14);border-color:rgba(242,193,78,.5);color:var(--gold)}
+.legend{text-align:center;color:var(--dim);font-size:13.5px;margin-top:16px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:10px;max-width:780px;margin-inline:auto}
+.rule{counter-increment:r;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rule:before{content:counter(r);flex:none;width:34px;height:34px;border-radius:10px;background:#1f1f26;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--red2)}
+/* cta */
+.cta{text-align:center;padding:70px 24px;border-radius:28px;background:linear-gradient(135deg,rgba(227,36,43,.22),rgba(227,36,43,.04)),url(banner.jpg) center/cover;border:1px solid rgba(227,36,43,.4);position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:0;background:rgba(10,10,12,.72)}
+.cta *{position:relative}
+.cta h3{font-size:clamp(26px,6vw,44px);font-weight:900}
+.cta p{color:#ddd;margin-top:6px}
+footer{padding:34px 0 40px;text-align:center;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer b{color:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+/* live */
+.livebar{position:fixed;top:64px;inset-inline:0;z-index:45;background:rgba(14,14,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:14px}
+.livebar .wrap{display:flex;align-items:center;gap:10px;height:40px;overflow-x:auto;white-space:nowrap}
+.livebar .d{width:10px;height:10px;border-radius:50%;background:#555;flex:none}
+.livebar.on .d{background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+.livebar.off .d{background:var(--red)}
+.livebar b{font-weight:900}.livebar small{color:var(--dim)}
+.login{font-family:inherit;font-weight:900;font-size:14px;padding:8px 14px;border-radius:12px;border:0;background:#5865f2;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
+.login img{width:24px;height:24px;border-radius:50%}
+.counts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cnt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.cnt .e{font-size:28px}.cnt b{display:block;font-size:32px;font-weight:900;color:var(--green)}
+.cnt small{color:var(--dim);font-size:13px}.cnt .l{font-weight:900;font-size:16px}
+.acc{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.acc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.me{display:flex;align-items:center;gap:14px}.me img{width:64px;height:64px;border-radius:50%;border:3px solid var(--red)}
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.money div{background:#1b1b21;border-radius:14px;padding:12px}.money small{color:var(--dim);font-size:12.5px}.money b{display:block;font-size:20px;direction:ltr;text-align:right}
+.chars{display:grid;gap:10px;margin-top:10px}
+.chr{background:#1b1b21;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.chr b{font-size:16px}.chr small{color:var(--dim)}
+.list{list-style:none;margin-top:8px}.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.list li:last-child{border:0}.list .q{color:var(--red2);font-weight:900;direction:ltr}
+.timer{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.3);font-size:14.5px}
+.secp{display:none}.secp.show{display:block}
+.req{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.req small{color:var(--dim)}.tag2{font-size:12px;padding:2px 10px;border-radius:10px;background:#1f1f26;white-space:nowrap;align-self:center}
+.tag2.ok{background:rgba(61,220,132,.15);color:#9ff0c4}.tag2.w{background:rgba(227,36,43,.18);color:#ffb3b3}
+.hint{color:var(--dim);font-size:14px;text-align:center;padding:20px}
+.reveal.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="crown.jpg" alt=""><span><b>LC</b> Legend City</span></a>
+  <div class="links" id="links">
+    <a href="#live">مباشر</a><a href="#account">حسابي</a><a href="#start">كيف تبدأ</a><a href="#systems">الأنظمة</a><a href="#sectors">القطاعات</a>
+    <a href="#territory">السيطرة</a><a href="#shop">المتجر</a><a href="#codes">أكواد الراديو</a><a href="#rules">القوانين</a>
+  </div>
+  <button class="login" id="loginBtn">دخول بديسكورد</button>
+  <button class="burger" id="burger" aria-label="القائمة">☰</button>
+</div></nav>
+<div class="livebar" id="livebar"><div class="wrap"><span class="d"></span><span id="liveText">جاري التحميل...</span></div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="tag"><i></i> رول بلاي صوتي • PlayStation</div>
+  <h1><span>L</span>C</h1>
+  <h2>LEGEND CITY</h2>
+  <p>مدينة كاملة تعيش فيها قصتك: شغل وبنك، شرطة وعصابات، سيطرة على المناطق، وكل شي يمشي بنظام. ادخل وابدأ شخصيتك من الصفر 🔥</p>
+  <div class="btns">
+    <a class="btn red" id="joinBtn" href="#" target="_blank" rel="noopener">🎮 ادخل الديسكورد</a>
+    <a class="btn ghost" href="#start">كيف أبدأ؟</a>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stat"><b id="sMembers">—</b><small>عضو</small></div>
+    <div class="stat"><b class="on" id="sOnline">—</b><small>متصل الحين</small></div>
+    <div class="stat"><b>18</b><small>منطقة سيطرة</small></div>
+  </div>
+</div></header>
+
+<section id="live"><div class="wrap">
+  <div class="head reveal"><small>LIVE</small><h3>المدينة الحين</h3><p>يتحدث لحاله كل ما تغير شي</p></div>
+  <div class="counts" id="counts"><p class="hint">ما فيه بيانات للحين</p></div>
+</div></section>
+
+<section class="alt" id="account"><div class="wrap">
+  <div class="head reveal"><small>ACCOUNT</small><h3>حسابي</h3><p>سجّل دخول بديسكورد وتشوف شخصياتك وبنكك وحقيبتك</p></div>
+  <div id="accBox"><p class="hint">🔒 سجّل دخول بديسكورد من الزر فوق</p></div>
+  <div class="secp card" id="policeBox" style="margin-top:16px"><h4>🚓 قسم الشرطة</h4><div id="policeIn"></div></div>
+  <div class="secp card" id="gangBox" style="margin-top:16px"><h4>🔥 قسم العصابة</h4><div id="gangIn"></div></div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="head reveal"><small>START</small><h3>كيف تبدأ في ليجند ستي؟</h3><p>خمس خطوات وتكون داخل المدينة</p></div>
+  <div class="steps">
+    <div class="step reveal"><h4>ادخل الديسكورد</h4><p>كل شي في السيرفر يمشي من الديسكورد: البوت، البانلات، الرحلات.</p></div>
+    <div class="step reveal"><h4>التفعيل الإلكتروني</h4><p>قدّم طلب التفعيل بـ <b>ايدي سوني (PSN)</b> حقك، والإدارة تراجعه وتفعّلك.</p></div>
+    <div class="step reveal"><h4>سوّ هويتك</h4><p>أنشئ شخصيتك بالإنجليزي (الاسم، الميلاد، المدينة). تقدر يكون عندك <b>3 شخصيات</b>.</p></div>
+    <div class="step reveal"><h4>اقرأ القوانين</h4><p>القوانين في الديسكورد، والجهل فيها ما يعفيك من العقوبة.</p></div>
+    <div class="step reveal"><h4>انتظر الرحلة</h4><p>الهوستات يفتحون <b>رحلة</b> وينزل إعلان، تدخل اللعبة وتبدأ الرول 🎮</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="systems"><div class="wrap">
+  <div class="head reveal"><small>SYSTEMS</small><h3>أنظمة المدينة</h3><p>كل الأنظمة شغالة عن طريق بوت السيرفر</p></div>
+  <div class="grid g3">
+    <div class="card reveal"><div class="ic">🏦</div><h4>البنك</h4><p>حساب بايبان خاص فيك، وتقدر تحوّل وتسحب وتودع وتطلب قرض.</p><ul><li>تحويل بالايبان أو الايدي</li><li>كشف حساب بآخر العمليات</li><li>قروض تراجعها الإدارة</li></ul></div>
+    <div class="card reveal"><div class="ic">🎒</div><h4>الحقيبة</h4><p>صورة لحقيبتك فيها أسلحتك وأغراضك وموادك وفلوسك.</p><ul><li>الشرطة تقدر تفتش وتصادر</li><li>لو تحللت تروح كل الأغراض</li></ul></div>
+    <div class="card reveal"><div class="ic">🌿</div><h4>زراعة الحشيش</h4><p>تزرع وتنتظر العداد يوصل 100%، وتنزل <b>$2,000</b> في بنكك.</p></div>
+    <div class="card reveal"><div class="ic">⚒️</div><h4>تصنيع الأسلحة</h4><p>تجمع <b>ألمنيوم وحديد</b> خلال الرحلات (30 دقيقة)، وبعدها تصنع السلاح حسب وصفته.</p></div>
+    <div class="card reveal"><div class="ic">🎨</div><h4>السيطرة على المناطق</h4><p>العصابات ترش بخاخ وتتحارب على مناطق لوس سانتوس، وكل منطقة لها دخل يومي.</p></div>
+    <div class="card reveal"><div class="ic">🏥</div><h4>المستشفى</h4><p>تطلب مسعف ويوصل الطلب للمسعفين، أو تتحلل وتبدأ من جديد.</p></div>
+    <div class="card reveal"><div class="ic">🚓</div><h4>طلبات الدعم</h4><p>تطلب دعم من <b>LSPD</b> أو <b>SOC</b> بوصف مكانك أو صورة، ويجيك إشعار أول ما أحد يستلم.</p></div>
+    <div class="card reveal"><div class="ic">🚗</div><h4>المعرض والعقارات</h4><p>تشتري سيارات وبيوت من بنكك، والقطاعات تشتري مقرات من خزنتها.</p></div>
+    <div class="card reveal"><div class="ic">🎫</div><h4>التذاكر</h4><p>تذكرة مساعدة، وشكوى، وتذكرة للقيادة.</p></div>
+  </div>
+</div></section>
+
+<section id="sectors"><div class="wrap">
+  <div class="head reveal"><small>SECTORS</small><h3>القطاعات والعصابات</h3><p>كل قطاع له سيرفر ديسكورد خاص وتقديم خاص</p></div>
+  <div class="grid g3">
+    <div class="card sector reveal"><div class="badge"><img src="lspd_logo.png" alt="LSPD"></div><span class="pill" style="background:rgba(31,111,209,.2);color:#8ab8ff">الشرطة</span><h4>LSPD</h4><p>شرطة لوس سانتوس: دوريات، مطاردات، تفتيش، ومداهمة مناطق العصابات.</p>
+      <div class="ranks"><span>Chief of Police</span><span>Deputy Chief</span><span>Captain</span><span>Lieutenant</span><span>Sergeant</span><span>Corporal</span><span>Senior Officer</span><span>Officer</span><span>Solo Cadet</span><span>Cadet</span></div></div>
+    <div class="card sector reveal"><div class="badge">🦅</div><span class="pill" style="background:rgba(242,193,78,.15);color:var(--gold)">العمليات الخاصة</span><h4>SOC</h4><p>Special Operations Center: للتهديدات الكبيرة، والرهائن، والعمليات الخاصة.</p></div>
+    <div class="card sector reveal"><div class="badge">🔥</div><span class="pill" style="background:rgba(227,36,43,.18);color:#ff8f8f">عصابة</span><h4>SCRAP</h4><p>من عصابات المدينة: تتحارب على المناطق، تكسب دخل يومي، وتقديمها من سيرفرها.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="territory"><div class="wrap">
+  <div class="head reveal"><small>TERRITORY</small><h3>خريطة السيطرة</h3><p>اضغط على أي منطقة عشان تشوف تفاصيلها</p></div>
+  <div class="mapbox">
+    <div class="map reveal" id="map"><img src="map_ls.jpg" alt="خريطة لوس سانتوس"><div class="tip" id="tip"></div></div>
+    <div class="reveal">
+      <div class="tiers">
+        <div class="tier"><span class="dot" style="background:var(--red)"></span><div><b>مناطق ذهبية</b><small>داون تاون، فاينوود هيلز، روكفورد، الميناء</small></div><span class="v">$8,000</span></div>
+        <div class="tier"><span class="dot" style="background:#ff8a00"></span><div><b>مناطق فضية</b><small>8 مناطق</small></div><span class="v">$5,000</span></div>
+        <div class="tier"><span class="dot" style="background:#22c55e"></span><div><b>مناطق عادية</b><small>6 مناطق</small></div><span class="v">$3,000</span></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>$25,000</b><small>سعر البخاخ (للبوس)</small></div>
+        <div class="fact"><b>12h</b><small>حماية بعد الاحتلال</small></div>
+        <div class="fact"><b>5</b><small>أقصى مناطق لكل عصابة</small></div>
+        <div class="fact"><b>$20,000</b><small>أقصى دخل يومي</small></div>
+      </div>
+      <div class="card" style="margin-top:12px;padding:16px"><h4 style="font-size:16px">🛡️ المناطق الآمنة</h4><p style="font-size:13.5px">ممنوع فيها الحرب أو المشاكل</p>
+        <div class="safe" id="safe"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="shop"><div class="wrap">
+  <div class="head reveal"><small>SHOP</small><h3>المتجر والأسعار</h3><p>كل المشتريات تنخصم من بنكك داخل البوت</p></div>
+  <div class="tabs" id="tabs"><button class="on" data-t="cars">🚗 السيارات</button><button data-t="houses">🏠 البيوت</button><button data-t="ikea">🛒 ايكيا</button><button data-t="hq">🏢 المقرات</button></div>
+  <div class="grid g4 shop on" id="cars"></div>
+  <div class="grid g4 shop" id="houses"></div>
+  <div class="grid g4 shop" id="ikea"></div>
+  <div class="grid g4 shop" id="hq"></div>
+</div></section>
+
+<section class="alt" id="codes"><div class="wrap">
+  <div class="head reveal"><small>RADIO</small><h3>أكواد الراديو 📻</h3><p>أكواد الشرطة الرسمية في ليجند ستي</p></div>
+  <div class="search"><input id="q" type="search" placeholder="🔍 ابحث عن كود أو معنى... مثال: مطاردة"></div>
+  <div class="codes" id="codeList"></div>
+  <p class="legend">(يونت) = رقم وحدتك • دسباتش = غرفة العمليات • ⭐ = الأكواد المهمة</p>
+</div></section>
+
+<section id="rules"><div class="wrap">
+  <div class="head reveal"><small>RULES</small><h3>قوانين العصابات</h3><p>قوانين السيرفر الكاملة موجودة في الديسكورد</p></div>
+  <div class="rules" id="ruleList"></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="cta reveal"><h3>جاهز تبدأ قصتك؟</h3><p>ادخل الديسكورد، فعّل حسابك، وسوّ شخصيتك</p>
+    <div class="btns"><a class="btn red" id="joinBtn2" href="#" target="_blank" rel="noopener">🎮 ادخل ليجند ستي</a></div></div>
+</div></section>
+
+<footer><div class="wrap"><b>LEGEND CITY</b> • LC RP © <span id="yr"></span><br>سيرفر رول بلاي غير رسمي، وما له علاقة بـ Rockstar Games</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ====== عدّل هنا ====== */
+const DISCORD_INVITE = "";   // كود الدعوة بس، مثال: "lc-1" (من الرابط discord.gg/lc-1)
+const SB_URL = "https://bjxhadjpdzydszjgrrju.supabase.co";
+const SB_KEY = "sb_publishable_Ij4tAeYErXDwau8HzQMuYA_RnGn0xLQ";   // مفتاح عام، عادي يكون هنا
+/* ====================== */
+
+const ZKEYS = ["downtown","vinewood_hills","rockford","port","del_perro","vespucci","little_seoul","mirror_park","east_vinewood","la_mesa","cypress","elysian","grove","davis","strawberry","rancho","chamberlain","burton"];
+const ZONES = [
+ ["داون تاون","Downtown","gold",385,845],["فاينوود هيلز","Vinewood Hills","gold",375,712],
+ ["روكفورد هيلز","Rockford Hills","gold",282,790],["الميناء","Port of LS","gold",492,1062],
+ ["ديل بيرو","Del Perro","silver",238,832],["فيسبوتشي بيتش","Vespucci Beach","silver",268,892],
+ ["ليتل سيول","Little Seoul","silver",328,858],["ميرور بارك","Mirror Park","silver",512,826],
+ ["إيست فاينوود","East Vinewood","silver",460,790],["لا ميسا","La Mesa","silver",490,902],
+ ["سايبرس فلاتس","Cypress Flats","silver",512,972],["إليزيان آيلاند","Elysian Island","silver",375,1022],
+ ["جروف ستريت","Grove Street","normal",432,950],["ديفس","Davis","normal",392,968],
+ ["ستروبيري","Strawberry","normal",388,918],["رانشو","Rancho","normal",458,990],
+ ["تشامبرلين هيلز","Chamberlain Hills","normal",348,922],["بيرتون","Burton","normal",338,792]];
+const TIER = {gold:["ذهبية",8000],silver:["فضية",5000],normal:["عادية",3000]};
+const SAFE = ["مستشفى بيلبوكس","مركز شرطة ميشن رو","مركز شريف ساندي شورز","مركز شريف بليتو باي","ساحة ليجن","البلدية","معرض السيارات","المطار"];
+const SHOP = {
+ cars:[["ألباني V-STR",2000000,"car_vstr.jpg"],["كلاسيك",1100000,"car_classic.jpg"],["البهبهاني",5000,"car_bahbahani.jpg"]],
+ houses:[["Del Perro Heights, Apt 20",5000000,"🏙️"],["0069 Cougar Ave, Apt 19",150000,"🏢"],["4584 Procopio Dr",50000,"🏡"]],
+ ikea:[["جهاز تعقب",60000,"ikea_tracker.png"],["كمبيوتر تهكير",20000,"ikea_hacking.png","يهكر النظام عشان تسرق"],["سكينة",1000,"ikea_knife.png"],["عجرة",800,"ikea_bat.png"],["بخاخ 🎨",25000,"🎨","للبوسات بس — للسيطرة على المناطق"]],
+ hq:[["Facility",2000000,"hq_facility.jpg","يتشرى من خزنة القطاع"],["Bunker",1500000,"hq_bunker.jpg","يتشرى من خزنة القطاع"],["Office",900000,"hq_office.jpg","يتشرى من خزنة القطاع"]]};
+const CODES = [
+ ["0-1","زيرو ون","استراحة أو تسجيل خروج مؤقت","(يونت) تو دسباتش 0-1"],["0-2","زيرو تو","الإشارة واضحة","(يونت) تو دسباتش 0-2"],
+ ["0-3","زيرو تري","التأكد من إشارة الراديو","(يونت) تو دسباتش 0-3"],["0-4","زيرو فور","ألغِ البلاغ","(يونت) تو دسباتش 0-4 آخر بلاغ"],
+ ["0-5","زيرو فايف","الشرطي مشغول","(يونت) تو دسباتش 0-5 حالياً"],["0-6","زيرو سكس","كرر البلاغ","(يونت) تو دسباتش 0-6 آخر بلاغ"],
+ ["0-7","زيرو سفن","تسجيل خروج","(يونت) تو دسباتش 0-7"],["0-8","زيرو ايت","تسجيل دخول","(يونت) تو دسباتش 0-8 توجيهات"],
+ ["10-0","تن زيرو","فقدت الرؤية في الشخص","(يونت) تو دسباتش 10-0",1],["10-1","تن ون","مطاردة مركبة","(يونت) تو دسباتش 10-1 مع (مواصفات المركبة)",1],
+ ["10-2","تن تو","غير صحيح","",1],["10-3","تن تري","استيقاف مروري","(يونت) تو دسباتش 10-3 مع (مواصفات المركبة والموقع)",1],
+ ["10-4","تن فور","علم","",1],["10-5","تن فايف","سرقة سيارة","(يونت) تو دسباتش أمامي حالة 10-5 احتاج 10-23",1],
+ ["10-6","تن سكس","سرقة منزل","(يونت) تو دسباتش يوجد 10-6",1],["10-7","تن سفن","سرقة بقالة","(يونت) تو دسباتش يوجد 10-7",1],
+ ["10-8","تن ايت","سرقة مجوهرات","(يونت) تو دسباتش يوجد 10-8",1],["10-9","تن ناين","سرقة شاحنة مصرف","(يونت) تو دسباتش يوجد 10-9",1],
+ ["10-10","تن تن","سرقة مصرف","(يونت) تو دسباتش يوجد 10-10",1],["10-11","تن إلفن","سرقة بنك بليتو","(يونت) تو دسباتش يوجد 10-11",1],
+ ["10-12","تن توِلف","سرقة البنك المركزي","(يونت) تو دسباتش يوجد 10-12",1],["10-19","تن نايتين","مطاردة على الأقدام","(يونت) تو دسباتش لاست 10-1 تحولت 10-19",1],
+ ["10-20","تن توينتي","موقعك","(يونت) تو دسباتش 10-20",1],["10-23","تن توينتي تري","احتاج دعم","(يونت) تو دسباتش احتاج 10-23 لاست 10-1",1]];
+const RULES = ["احترام القادة والأعضاء — أي قلة أدب = طرد","أسرار العصابة ما تطلع برا — التسريب = طرد مباشر",
+ "الالتزام بأوامر البوس والقادة في الـ RP","ممنوع الخيانة أو التعامل مع عصابة ثانية بدون إذن",
+ "التواجد في التجمعات والمعارك مهم","لبس العصابة إجباري في المهمات","ممنوع الحرب أو المشاكل في المناطق الآمنة",
+ "قوانين ليجند ستي الأساسية فوق كل شي"];
+
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// القائمة
+$("#burger").onclick = () => $("#links").classList.toggle("open");
+document.querySelectorAll("#links a").forEach(a => a.onclick = () => $("#links").classList.remove("open"));
+$("#yr").textContent = new Date().getFullYear();
+
+// الديسكورد + العدادات الحية
+const inviteUrl = DISCORD_INVITE ? "https://discord.gg/" + DISCORD_INVITE : "#";
+["#joinBtn","#joinBtn2"].forEach(id => $(id).href = inviteUrl);
+if (DISCORD_INVITE) {
+  fetch(`https://discord.com/api/v10/invites/${DISCORD_INVITE}?with_counts=true`)
+    .then(r => r.json()).then(d => {
+      if (d.approximate_member_count) $("#sMembers").textContent = d.approximate_member_count.toLocaleString("en-US");
+      if (d.approximate_presence_count) $("#sOnline").textContent = d.approximate_presence_count.toLocaleString("en-US");
+    }).catch(() => {});
+} else {
+  $("#sMembers").textContent = "LC"; $("#sOnline").textContent = "24/7";
+}
+
+// الخريطة (الإحداثيات من البوت: قص الخريطة 150,640 → 700,1152)
+const map = $("#map"), tip = $("#tip");
+const PINS = {}, ZLIVE = {};
+ZONES.forEach((z, zi) => {
+  const p = document.createElement("div");
+  PINS[ZKEYS[zi]] = p;
+  p.className = "pin " + z[2];
+  p.style.left = ((z[3] - 150) / 550 * 100) + "%";
+  p.style.top = ((z[4] - 640) / 512 * 100) + "%";
+  const show = () => {
+    document.querySelectorAll(".pin.on").forEach(x => x.classList.remove("on"));
+    p.classList.add("on");
+    const lz = ZLIVE[ZKEYS[zi]];
+    tip.innerHTML = `<b>${z[0]}</b><small>${z[1]}</small>منطقة ${TIER[z[2]][0]} • ${money(TIER[z[2]][1])} يومياً` +
+      `<br>${lz && lz.owner ? "🎨 تحت سيطرة <b style='display:inline'>" + esc(lz.owner) + "</b>" : "⚪ فاضية"}`;
+    tip.style.left = p.style.left; tip.style.top = p.style.top; tip.style.display = "block";
+  };
+  p.addEventListener("mouseenter", show); p.addEventListener("click", e => { e.stopPropagation(); show(); });
+  map.appendChild(p);
+});
+map.addEventListener("click", () => { tip.style.display = "none"; document.querySelectorAll(".pin.on").forEach(x => x.classList.remove("on")); });
+$("#safe").innerHTML = SAFE.map(s => `<span>${s}</span>`).join("");
+
+// المتجر
+for (const [k, items] of Object.entries(SHOP)) {
+  $("#" + k).innerHTML = items.map(([n, p, img, note]) => {
+    const pic = img.startsWith("")
+      ? `<div class="pic ${k === "ikea" ? "contain" : ""}"><img src="${img}" alt="${esc(n)}"></div>`
+      : `<div class="pic emoji">${img}</div>`;
+    return `<div class="card item reveal show">${pic}<div class="in"><h4>${esc(n)}</h4><span class="price">${money(p)}</span></div>${note ? `<div class="note">${esc(note)}</div>` : ""}</div>`;
+  }).join("");
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".shop").forEach(s => s.classList.toggle("on", s.id === b.dataset.t));
+});
+
+// الأكواد
+function drawCodes(q = "") {
+  q = q.trim();
+  const list = CODES.filter(c => !q || c.slice(0, 4).join(" ").includes(q));
+  $("#codeList").innerHTML = list.map(c => `<div class="code ${c[4] ? "star" : ""}"><span class="k">${c[0]}</span>
+    <div><b>${esc(c[2])}</b><small>${esc(c[1])}</small>${c[3] ? `<div class="say">🎙️ ${esc(c[3])}</div>` : ""}</div></div>`).join("")
+    || `<p class="legend">ما لقيت كود 🤷</p>`;
+}
+drawCodes(); $("#q").addEventListener("input", e => drawCodes(e.target.value));
+
+// القوانين
+$("#ruleList").innerHTML = RULES.map(r => `<div class="rule reveal">${esc(r)}</div>`).join("");
+
+
+// ================= 🌐 الربط المباشر =================
+{
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? `${m} دقيقة` : `${Math.floor(m/60)} ساعة و ${m%60} دقيقة`; };
+const left = t => { const s = Math.max(0, Math.round((new Date(t) - Date.now()) / 1000)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
+let sb = null;
+try { if (window.supabase && SB_URL && SB_KEY) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) {}
+const bar = $("#livebar"), lt = $("#liveText");
+if (!sb) { lt.textContent = "الربط المباشر مو شغال"; }
+
+function drawTrip(t) {
+  bar.classList.toggle("on", !!(t && t.open)); bar.classList.toggle("off", !(t && t.open));
+  lt.innerHTML = t && t.open
+    ? `<b>🟢 القيم فاتح</b> <small>•</small> الهوست: <b>${esc(t.host || "-")}</b>${t.assistant && t.assistant !== "." ? ` <small>•</small> المساعد: ${esc(t.assistant)}` : ""} <small>• فاتح من ${ago(t.started_at)}</small>`
+    : `<b>🔴 القيم مقفل</b> <small>• انتظر إعلان الرحلة في الديسكورد</small>`;
+}
+function drawCounts(rows) {
+  rows.sort((a, b) => a.sort - b.sort);
+  $("#counts").innerHTML = rows.map(r => `<div class="cnt"><div class="e">${esc(r.emoji || "👥")}</div><div class="l">${esc(r.label)}</div>
+    <b>${r.online}</b><small>أونلاين من ${r.total}</small></div>`).join("") || `<p class="hint">ما فيه بيانات للحين</p>`;
+}
+function drawZones(rows) {
+  rows.forEach(z => { ZLIVE[z.key] = z; const p = PINS[z.key]; if (!p) return;
+    if (z.owner && z.color) { p.style.background = "#" + z.color; p.style.borderColor = "#fff"; p.style.boxShadow = `0 0 0 4px rgba(0,0,0,.35),0 0 14px #${z.color}`; }
+    else { p.style.background = ""; p.style.boxShadow = ""; } });
+}
+const RN = {admin:"👑 الإدارة", lspd:"🚓 LSPD", soc:"🦅 SOC", ems:"🚑 مسعف", justice:"⚖️ العدل"};
+const roleName = r => RN[r] || (r.startsWith("boss:") ? "👑 قائد " + r.slice(5).toUpperCase() : r.startsWith("gang:") ? "🔥 " + r.slice(5).toUpperCase() : r);
+let me = null, timer = null;
+function drawAccount(p, user) {
+  const box = $("#accBox");
+  if (!user) { box.innerHTML = `<p class="hint">🔒 سجّل دخول بديسكورد من الزر فوق</p>`; return; }
+  if (!p) { box.innerHTML = `<p class="hint">👋 هلا ${esc(user.user_metadata.full_name || "")}<br>ما لقينا حسابك. سوّ هوية من الديسكورد، ويطلع هنا خلال دقيقة</p>`; return; }
+  const chars = (p.characters || []).map(c => `<div class="chr"><div><b>${esc((c.first_name||"") + " " + (c.last_name||""))}</b><br><small>${esc(c.id_number || "")}</small></div><small>#${esc(c.slot)}</small></div>`).join("") || `<p class="hint">ما عندك شخصيات</p>`;
+  const bag = (p.bag || []).map(i => `<li><span>${esc(i.name)}</span><span class="q">x${i.q}</span></li>`).join("") || `<li><span>الحقيبة فاضية</span></li>`;
+  const tx = (p.tx || []).slice(0, 6).map(t => `<li><span>${esc(t.n)}</span><span class="q" style="color:${t.a > 0 ? "var(--green)" : "var(--red2)"}">${t.a > 0 ? "+" : "-"}${money(Math.abs(t.a))}</span></li>`).join("") || `<li><span>ما فيه عمليات</span></li>`;
+  box.innerHTML = `<div class="acc">
+    <div class="card"><div class="me">${p.avatar ? `<img src="${esc(p.avatar)}" alt="">` : ""}<div><h4>${esc(p.name || "")}</h4><p>${(p.roles||[]).map(r => `<span class="tag2">${esc(roleName(r))}</span>`).join(" ")}</p></div></div>
+      <div class="money"><div><small>🏦 البنك</small><b>${money(p.bank)}</b></div><div><small>💵 الكاش</small><b>${money(p.cash)}</b></div>
+      <div><small>🔢 الايبان</small><b>${p.iban ? "LC" + esc(p.iban) : "—"}</b></div><div><small>📉 القرض</small><b>${money(p.loan)}</b></div></div>
+      <div id="timers"></div></div>
+    <div class="card"><h4>🪪 شخصياتي</h4><div class="chars">${chars}</div></div>
+    <div class="card"><h4>🎒 حقيبتي</h4><ul class="list">${bag}</ul></div>
+    <div class="card"><h4>🧾 آخر العمليات</h4><ul class="list">${tx}</ul></div></div>`;
+  clearInterval(timer);
+  const tick = () => { const el = $("#timers"); if (!el) return; let h = "";
+    if (p.craft_end && new Date(p.craft_end) > Date.now()) h += `<div class="timer">⚒️ تصنيعك شغال • باقي <b>${left(p.craft_end)}</b></div>`;
+    if (p.weed_next && new Date(p.weed_next) > Date.now()) h += `<div class="timer">🌿 الزرعة الجاية بعد <b>${left(p.weed_next)}</b></div>`;
+    el.innerHTML = h; };
+  tick(); timer = setInterval(tick, 1000);
+}
+async function drawSectors(p) {
+  const roles = (p && p.roles) || [], admin = roles.includes("admin");
+  const pol = roles.filter(r => r === "lspd" || r === "soc");
+  const pb = $("#policeBox"), gb = $("#gangBox");
+  pb.classList.toggle("show", admin || pol.length > 0);
+  if (admin || pol.length) {
+    const [{ data: reqs }, { data: trs }] = await Promise.all([
+      sb.from("requests").select("*").order("created_at", { ascending: false }).limit(15),
+      sb.from("treasuries").select("*")]);
+    $("#policeIn").innerHTML = (trs || []).map(t => `<div class="money"><div><small>🏦 خزنة ${esc(t.name)}</small><b>${money(t.balance)}</b></div><div><small>🏢 المقرات</small><b style="font-size:15px">${esc((t.props||[]).join("، ") || "—")}</b></div></div>`).join("") +
+      `<h4 style="margin-top:14px;font-size:16px">📡 طلبات الدعم</h4>` +
+      ((reqs || []).map(r => `<div class="req"><div><b>${esc(r.requester || "?")}</b> <small>${esc(r.kind.toUpperCase())} • قبل ${ago(r.created_at)}</small><br><small>📍 ${esc(r.place || "-")}</small></div>
+        <span class="tag2 ${r.claimed_by ? "ok" : "w"}">${r.claimed_by ? "✋ " + esc(r.claimed_by) : "⏳ ينتظر"}</span></div>`).join("") || `<p class="hint">ما فيه طلبات</p>`);
+  }
+  const gangs = roles.filter(r => r.startsWith("gang:")).map(r => r.slice(5));
+  gb.classList.toggle("show", gangs.length > 0);
+  if (gangs.length) {
+    const zs = Object.values(ZLIVE);
+    $("#gangIn").innerHTML = gangs.map(g => { const mine = zs.filter(z => (z.owner || "").toLowerCase() === g);
+      const boss = roles.includes("boss:" + g);
+      return `<h4 style="font-size:17px;margin-top:6px">${esc(g.toUpperCase())} ${boss ? "<span class='tag2 ok'>👑 قائد</span>" : ""}</h4>
+      <ul class="list">${mine.map(z => `<li><span>🎨 ${esc(z.name_ar)}</span><span class="q">${money(TIER[z.tier] ? TIER[z.tier][1] : 0)}/يوم</span></li>`).join("") || "<li><span>ما عندكم مناطق للحين</span></li>"}</ul>`; }).join("");
+  }
+}
+async function loadMe(session) {
+  const btn = $("#loginBtn");
+  if (!session) { me = null; btn.textContent = "دخول بديسكورد"; drawAccount(null, null); drawSectors(null); return; }
+  const u = session.user, av = u.user_metadata.avatar_url;
+  btn.innerHTML = `${av ? `<img src="${esc(av)}" alt="">` : ""}خروج`;
+  const { data } = await sb.from("players").select("*").maybeSingle();
+  me = data; drawAccount(data, u); drawSectors(data);
+}
+if (sb) {
+  $("#loginBtn").onclick = async () => {
+    const { data } = await sb.auth.getSession();
+    if (data.session) { await sb.auth.signOut(); return; }
+    await sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: location.origin + location.pathname } });
+  };
+  sb.auth.onAuthStateChange((_e, s) => loadMe(s));
+  (async () => {
+    const [t, c, z] = await Promise.all([sb.from("trip_state").select("*").eq("id", 1).maybeSingle(),
+      sb.from("online_counts").select("*"), sb.from("zones").select("*")]);
+    drawTrip(t.data); drawCounts(c.data || []); drawZones(z.data || []);
+    let counts = c.data || [];
+    sb.channel("lc-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "trip_state" }, x => drawTrip(x.new))
+      .on("postgres_changes", { event: "*", schema: "public", table: "online_counts" }, x => {
+        counts = counts.filter(r => r.key !== x.new.key).concat([x.new]); drawCounts(counts); })
+      .on("postgres_changes", { event: "*", schema: "public", table: "zones" }, x => drawZones([x.new]))
+      .subscribe();
+    setInterval(async () => { const { data } = await sb.from("trip_state").select("*").eq("id", 1).maybeSingle(); drawTrip(data);
+      if (me) loadMe((await sb.auth.getSession()).data.session); }, 60000);
+  })();
+} else { $("#loginBtn").style.display = "none"; }
+}
+
+// حركة الظهور
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
