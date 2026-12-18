@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDT | Legend City</title>
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="crown.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/900.css">
+<style>
+:root{--bg:#0a0a0c;--bg2:#121216;--card:#16161b;--card2:#1b1b21;--line:#26262d;--red:#e3242b;--red2:#ff4d4d;--blue:#2f6fe0;--dim:#a3a3ad;--gold:#f2c14e;--green:#3ddc84;--purple:#9b59d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;line-height:1.7;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.wrap{width:min(1150px,94%);margin-inline:auto}
+nav{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;flex:1;min-width:0}
+.logo img{width:36px;height:36px;border-radius:10px;object-fit:cover}
+.logo b{color:var(--red)}.logo small{color:var(--dim);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{color:var(--dim);font-weight:700;font-size:14px;white-space:nowrap}
+.login{font-weight:900;font-size:14px;padding:8px 14px;border-radius:12px;border:0;background:#5865f2;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.login img{width:24px;height:24px;border-radius:50%}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}
+.tabs button{flex:none;font-weight:900;font-size:15px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:#ddd;cursor:pointer;position:relative}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.tabs .bd{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--red);font-size:11.5px;line-height:20px;padding:0 5px;display:none}
+.tabs .bd.on{display:block}
+.pane{display:none;padding:14px 0 60px}.pane.on{display:block}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hd h2{font-size:24px;font-weight:900}
+.hint{color:var(--dim);text-align:center;padding:40px 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.in,.ta,.sel{width:100%;font-size:15px;padding:11px 14px;border-radius:12px;border:1px solid #2a2a32;background:#121216;color:#fff;outline:none;margin-bottom:10px}
+.ta{min-height:80px;resize:vertical}.in:focus,.ta:focus,.sel:focus{border-color:var(--red)}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px;font-weight:700}
+.btn{font-weight:900;font-size:14px;padding:9px 16px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;white-space:nowrap}
+.btn.g{background:#2a2a32}.btn.ok{background:#1f9d55}.btn.b{background:var(--blue)}.btn.p{background:var(--purple)}
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:10px;background:#22222a;white-space:nowrap;font-weight:700}
+.chip.r{background:rgba(227,36,43,.2);color:#ffb3b3}.chip.y{background:rgba(242,193,78,.18);color:var(--gold)}
+.chip.gr{background:rgba(61,220,132,.15);color:#9ff0c4}.chip.bl{background:rgba(47,111,224,.2);color:#a9c6ff}
+/* reports */
+.rp{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:16px;padding:14px;margin-bottom:10px}
+.rp.claimed{border-inline-start-color:var(--gold)}.rp.closed{border-inline-start-color:var(--green);opacity:.7}
+.rp .t{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.rp p{color:#ddd;font-size:14.5px;margin-top:4px;white-space:pre-wrap;word-wrap:break-word}
+.rp .when{color:var(--dim);font-size:12.5px}
+.em{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.em button{font-weight:900;font-size:16px;padding:16px 10px;border-radius:16px;border:2px solid #2a2a32;background:#121216;color:#fff;cursor:pointer}
+.em button.on{border-color:var(--red);background:rgba(227,36,43,.15)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{font-weight:700;font-size:13.5px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:#ddd;cursor:pointer}
+.filters button.on{background:#fff;color:#000;border-color:#fff}
+/* wanted */
+.wanted{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.wc{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.wc.high{border-color:var(--red)}.wc.medium{border-color:#ff8a00}.wc.caught{opacity:.55;border-color:var(--green)}
+.wc .pic{aspect-ratio:4/5;background:#0f0f13 center/cover;display:flex;align-items:center;justify-content:center;font-size:64px}
+.wc .stamp{position:absolute;top:10px;right:10px;background:var(--red);font-weight:900;font-size:12px;padding:3px 10px;border-radius:7px;letter-spacing:2px;transform:rotate(4deg)}
+.wc.caught .stamp{background:var(--green);color:#000}
+.wc .i{padding:10px 12px}.wc h4{font-size:17px;font-weight:900}.wc p{color:var(--dim);font-size:13px}
+/* mdt */
+.mdt{display:grid;gap:14px;grid-template-columns:330px 1fr;align-items:start}
+@media(max-width:860px){.mdt{grid-template-columns:1fr}}
+.list{max-height:70vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.pp{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:start;color:#fff;width:100%}
+.pp:hover,.pp.on{border-color:var(--red)}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:#26262d;display:flex;align-items:center;justify-content:center;font-weight:900}
+.pp .c{flex:1;min-width:0}.pp b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp small{color:var(--dim);font-size:12px}
+.pp .ic{font-size:14px;letter-spacing:2px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.fh{display:flex;gap:14px;align-items:center;margin-bottom:14px}.fh .av{width:72px;height:72px;font-size:28px;border:3px solid var(--purple)}
+.fh h3{font-size:22px;font-weight:900}.fh small{color:var(--dim);direction:ltr;display:block}
+.sec{margin-top:16px}.sec h4{font-size:16px;font-weight:900;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.kv div{background:var(--card2);border-radius:12px;padding:10px 12px}.kv small{color:var(--dim);font-size:12px;display:block}.kv b{direction:ltr;display:block;text-align:right}
+.li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.li:last-child{border:0}.li small{color:var(--dim)}.li .chip{align-self:center}
+.acts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.act{background:var(--card2);border-radius:14px;padding:12px}
+.act h5{font-size:14.5px;font-weight:900;margin-bottom:8px}
+.svc{display:flex;flex-wrap:wrap;gap:6px}
+.svc button{font-weight:700;font-size:13px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#121216;color:#fff;cursor:pointer}
+.svc button.off{background:rgba(227,36,43,.25);border-color:var(--red)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,30px);opacity:0;visibility:hidden;transition:.3s;z-index:99;background:#1e1e24;border:1px solid var(--line);border-radius:16px;padding:12px 20px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast.bad{border-color:var(--red)}
+.gate{max-width:460px;margin:60px auto;text-align:center}
+.gate .e{font-size:70px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><img src="crown.jpg" alt=""><span><b>LC</b> MDT<br><small id="whoami">لوحة الشرطة والعدل</small></span></a>
+  <a class="back" href="index.html">← الموقع</a>
+  <button class="login" id="loginBtn">دخول بديسكورد</button>
+</div></nav>
+
+<main class="wrap">
+  <div id="gate" class="gate"><div class="e">🖥️</div><h2>لوحة الشرطة والعدل</h2><p class="hint" style="padding:10px">جاري التحميل...</p></div>
+  <div class="tabs" id="tabs" hidden></div>
+
+  <!-- 📡 البلاغات -->
+  <section class="pane" id="p-reports">
+    <div id="repStaff" hidden>
+      <div class="hd"><h2>📡 البلاغات</h2><div class="row"><button class="btn g" id="sndBtn">🔔 الصوت: شغال</button></div></div>
+      <div class="filters" id="repKinds"></div>
+      <div class="filters" id="repStatus"><button data-s="active" class="on">المفتوحة</button><button data-s="closed">المنتهية</button></div>
+      <div id="repList"></div>
+    </div>
+    <div class="grid g2" id="repPublic" style="margin-top:14px">
+      <div class="card"><h3 style="margin-bottom:10px">🚨 قدّم بلاغ</h3>
+        <div class="em"><button class="on" data-k="police">🚓<br>الشرطة</button><button data-k="ems">🚑<br>الإسعاف</button></div>
+        <label>📍 وين المكان؟</label><input class="in" id="rPlace" maxlength="200" placeholder="مثال: جنب بنك فليكا، داون تاون">
+        <label>📝 وش صاير؟</label><textarea class="ta" id="rDet" maxlength="600" placeholder="اشرح البلاغ (اختياري)"></textarea>
+        <button class="btn" id="rGo" style="width:100%">🚨 أرسل البلاغ</button></div>
+      <div class="card"><h3 style="margin-bottom:10px">📋 بلاغاتي</h3><div id="myReps"></div></div>
+    </div>
+  </section>
+
+  <!-- 🚨 المطلوبين -->
+  <section class="pane" id="p-wanted">
+    <div class="hd"><h2>🚨 المطلوبين</h2><div class="filters" id="wFilter" style="margin:0" hidden><button data-w="active" class="on">المطلوبين</button><button data-w="caught">انمسكوا</button></div></div>
+    <div class="card" id="wForm" hidden style="margin-bottom:16px"><h3 style="margin-bottom:10px">➕ إضافة مطلوب</h3>
+      <div class="grid g2" style="gap:0 12px">
+        <div><label>الاسم</label><input class="in" id="wName" maxlength="60" placeholder="اسم الشخص أو الشخصية"></div>
+        <div><label>رابط الصورة (https)</label><input class="in" id="wPhoto" dir="ltr" maxlength="500" placeholder="https://..."></div>
+        <div><label>درجة الخطورة</label><select class="sel" id="wDanger"><option value="high">🔴 خطير جداً</option><option value="medium" selected>🟠 خطير</option><option value="low">🟡 عادي</option></select></div>
+        <div><label>المكافأة ($) — اختياري</label><input class="in" id="wReward" type="number" min="0" step="1000" dir="ltr" placeholder="0"></div>
+      </div>
+      <label>السبب</label><input class="in" id="wReason" maxlength="300" placeholder="مثال: هارب من السجن، سرقة بنك فليكا">
+      <p style="color:var(--dim);font-size:12.5px;margin-bottom:10px">الصورة: ارفعها في الديسكورد واضغط عليها ← انسخ الرابط وحطه هنا</p>
+      <button class="btn" id="wGo">🚨 نشر في قائمة المطلوبين</button></div>
+    <div class="wanted" id="wList"></div>
+  </section>
+
+  <!-- 🗂️ MDT -->
+  <section class="pane" id="p-mdt">
+    <div class="mdt">
+      <div>
+        <input class="in" id="mSearch" type="search" placeholder="🔍 ابحث بالاسم أو الايدي أو رقم الهوية">
+        <div class="filters" id="mFilter"><button data-f="all" class="on">الكل</button><button data-f="jail">⛓️ مساجين</button><button data-f="frozen">🧊 مجمدين</button><button data-f="fines">🧾 مخالفات</button><button data-f="duty">👮 على الدوام</button></div>
+        <div class="list" id="mList"></div>
+      </div>
+      <div id="mFile"><div class="file"><p class="hint">اختر شخص من القائمة 👈</p></div></div>
+    </div>
+  </section>
+
+  <!-- ⚖️ المحكمة -->
+  <section class="pane" id="p-court">
+    <div class="hd"><h2>⚖️ المحكمة — الاعتراضات</h2></div>
+    <div id="cList"></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL = "https://bjxhadjpdzydszjgrrju.supabase.co";
+const SB_KEY = "sb_publishable_Ij4tAeYErXDwau8HzQMuYA_RnGn0xLQ";
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Number(n || 0).toLocaleString("en-US");
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000));
+  return m < 1 ? "الحين" : m < 60 ? `قبل ${m} د` : m < 1440 ? `قبل ${Math.floor(m/60)} س` : `قبل ${Math.floor(m/1440)} يوم`; };
+const dateT = t => t ? new Date(t).toLocaleString("ar-SA-u-ca-gregory", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "-";
+const left = t => { const s = Math.max(0, (new Date(t) - Date.now()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return [d && `${d} يوم`, h && `${h} ساعة`, (m || !(d || h)) && `${m} د`].filter(Boolean).join(" و "); };
+const imgUrl = u => E(String(u).replace(/'/g, "%27"));
+const av = (url, name, cls = "av") => url ? `<img class="${cls}" src="${E(url)}" alt="" loading="lazy">` : `<span class="${cls}">${E((name || "?")[0])}</span>`;
+let tT;
+function toast(t, bad) { const el = $("#toast"); el.textContent = t; el.classList.toggle("bad", !!bad); el.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => el.classList.remove("on"), 4200); }
+
+const SVC = { bank: "🏦 البنك", transfer: "💸 التحويل", shop: "🛒 الشراء", weed: "🌿 الزراعة", craft: "🔨 التصنيع", loan: "📝 القروض", rob: "🚨 السرقات" };
+const KN = { police: "🚓 الشرطة", ems: "🚑 الإسعاف" };
+const SN = { open: ["⏳ ينتظر", "r"], claimed: ["✋ مستلم", "y"], closed: ["✅ منتهي", "gr"] };
+const FS = { unpaid: ["⏳ غير مسددة", "r"], appeal: ["⚖️ في المحكمة", "y"], paid: ["✅ مسددة", "gr"], cancelled: ["🗑️ ملغية", "gr"] };
+const DG = { high: "🔴 خطير جداً", medium: "🟠 خطير", low: "🟡 عادي" };
+
+let session = null, me = null, roles = [], people = {};
+const has = (...r) => r.some(x => roles.includes(x));
+const isPolice = () => has("lspd", "soc", "admin");
+const isEms = () => has("ems", "admin");
+const isStaff = () => has("chief", "justice", "admin");
+const isJustice = () => has("justice", "admin");
+
+// ---------- أوامر للبوت ----------
+async function webAction(action, f = {}) {
+  const { data, error } = await sb.from("web_actions").insert({ action, ...f }).select("id").single();
+  if (error) throw new Error(error.message.includes("row-level") ? "ما عندك صلاحية" : error.message);
+  for (let i = 0; i < 25; i++) {
+    await new Promise(r => setTimeout(r, 2000));
+    const { data: a } = await sb.from("web_actions").select("status,result").eq("id", data.id).single();
+    if (a && (a.status === "done" || a.status === "error")) { if (a.status === "error") throw new Error(a.result || "ما تنفذ"); return a.result; }
+  }
+  throw new Error("البوت ما رد. تأكد إنه شغال وجرب بعد شوي");
+}
+async function runBtn(btn, action, f, after) {
+  btn.disabled = true; const t = btn.textContent; btn.textContent = "⏳ ...";
+  try { toast("✅ " + await webAction(action, f)); after && after(); } catch (e) { toast("❌ " + e.message, true); }
+  btn.disabled = false; btn.textContent = t;
+}
+
+// ---------- الدخول ----------
+$("#loginBtn").onclick = async () => {
+  if (session) { await sb.auth.signOut(); return; }
+  try { localStorage.setItem("lc_after_login", location.href); } catch (e) {}
+  await sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: location.href.replace(/mdt\.html.*$/, "") } });
+};
+
+const TABS = [
+  { k: "reports", n: "📡 البلاغات", ok: () => true },
+  { k: "wanted", n: "🚨 المطلوبين", ok: () => true },
+  { k: "mdt", n: "🗂️ الملفات MDT", ok: isStaff },
+  { k: "court", n: "⚖️ المحكمة", ok: isJustice }];
+let tab = null;
+function drawTabs() {
+  const list = TABS.filter(t => t.ok());
+  $("#tabs").innerHTML = list.map(t => `<button data-t="${t.k}">${t.n}<span class="bd" id="bd-${t.k}"></span></button>`).join("");
+  $$("#tabs button").forEach(b => b.onclick = () => openTab(b.dataset.t));
+  const want = (location.hash || "").slice(1);
+  openTab(list.some(t => t.k === want) ? want : tab && list.some(t => t.k === tab) ? tab : list[0].k);
+}
+function openTab(k) {
+  tab = k; history.replaceState(null, "", "#" + k);
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === k));
+  $$(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + k));
+  ({ reports: loadReports, wanted: loadWanted, mdt: loadMdt, court: loadCourt })[k]();
+}
+
+async function boot(s) {
+  session = s; me = null; roles = [];
+  const btn = $("#loginBtn");
+  if (!s) {
+    btn.textContent = "دخول بديسكورد";
+    $("#tabs").hidden = true; $$(".pane").forEach(p => p.classList.remove("on"));
+    $("#gate").hidden = false;
+    $("#gate").innerHTML = `<div class="e">🖥️</div><h2>لوحة الشرطة والعدل</h2><p class="hint" style="padding:10px">سجّل دخول بديسكورد عشان تفتح اللوحة.<br>الشرطة يشوفون البلاغات، والعدل وقائد الشرطة يشوفون الملفات.</p>
+      <button class="login" style="margin:auto" onclick="$('#loginBtn').click()">دخول بديسكورد</button>`;
+    return;
+  }
+  const u = s.user, a = u.user_metadata.avatar_url;
+  btn.innerHTML = `${a ? `<img src="${E(a)}" alt="">` : ""}خروج`;
+  const { data } = await sb.from("players").select("*").maybeSingle();
+  me = data; roles = (data && data.roles) || [];
+  const RN = { admin: "👑 إدارة", justice: "⚖️ العدل", chief: "⭐ قائد الشرطة", lspd: "🚓 LSPD", soc: "🦅 SOC", ems: "🚑 مسعف" };
+  $("#whoami").textContent = (u.user_metadata.full_name || "") + (roles.filter(r => RN[r]).length ? " • " + roles.filter(r => RN[r]).map(r => RN[r]).join(" ") : "");
+  $("#gate").hidden = true; $("#tabs").hidden = false;
+  drawTabs();
+}
+sb.auth.onAuthStateChange((_e, s) => { if ((s && s.user.id) !== (session && session.user.id)) boot(s); });
+sb.auth.getSession().then(({ data }) => { if (!data.session) boot(null); });
+
+async function loadPeople(ids) {
+  const need = [...new Set(ids)].filter(i => i && !people[i]);
+  if (!need.length) return;
+  const { data } = await sb.from("phones").select("discord_id,name,number,avatar").in("discord_id", need);
+  (data || []).forEach(p => people[p.discord_id] = p);
+}
+
+// ================= 📡 البلاغات =================
+let repKind = null, repStatus = "active", sound = true, seen = new Set(), firstLoad = true;
+function beep() {
+  if (!sound) return;
+  try { const c = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .25, .5].forEach(t => { const o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = t === .25 ? 660 : 880;
+      g.gain.setValueAtTime(.12, c.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + t + .2);
+      o.connect(g).connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + .22); }); } catch (e) {}
+}
+$("#sndBtn").onclick = () => { sound = !sound; $("#sndBtn").textContent = "🔔 الصوت: " + (sound ? "شغال" : "مطفي"); };
+$$("#repStatus button").forEach(b => b.onclick = () => { repStatus = b.dataset.s; $$("#repStatus button").forEach(x => x.classList.toggle("on", x === b)); loadReports(); });
+let newKind = "police";
+$$(".em button").forEach(b => b.onclick = () => { newKind = b.dataset.k; $$(".em button").forEach(x => x.classList.toggle("on", x === b)); });
+$("#rGo").onclick = async () => {
+  const place = $("#rPlace").value.trim(); if (!place) return toast("اكتب المكان 📍", true);
+  $("#rGo").disabled = true;
+  const { error } = await sb.from("reports").insert({ kind: newKind, place, details: $("#rDet").value.trim() || null });
+  $("#rGo").disabled = false;
+  if (error) return toast("❌ ما انرسل: " + error.message, true);
+  $("#rPlace").value = $("#rDet").value = ""; toast(`✅ وصل بلاغك — ${KN[newKind]} بيشوفونه`); loadReports();
+};
+async function loadReports() {
+  if (!session) return;
+  const kinds = [...(isPolice() ? ["police"] : []), ...(isEms() ? ["ems"] : [])];
+  $("#repStaff").hidden = !kinds.length;
+  if (kinds.length) {
+    if (!kinds.includes(repKind)) repKind = kinds[0];
+    $("#repKinds").innerHTML = kinds.length > 1 ? kinds.map(k => `<button data-k="${k}" class="${k === repKind ? "on" : ""}">${KN[k]}</button>`).join("") : "";
+    $$("#repKinds button").forEach(b => b.onclick = () => { repKind = b.dataset.k; loadReports(); });
+    let q = sb.from("reports").select("*").eq("kind", repKind).order("created_at", { ascending: false }).limit(60);
+    q = repStatus === "active" ? q.neq("status", "closed") : q.eq("status", "closed");
+    const { data } = await q;
+    const rows = data || [];
+    await loadPeople(rows.map(r => r.reporter_id));
+    const open = rows.filter(r => r.status === "open").length;
+    const bd = $("#bd-reports"); if (bd && repStatus === "active") { bd.textContent = open; bd.classList.toggle("on", open > 0); }
+    if (repStatus === "active") { const fresh = rows.filter(r => r.status === "open" && !seen.has(r.id)); if (fresh.length && !firstLoad) beep(); rows.forEach(r => seen.add(r.id)); firstLoad = false; }
+    $("#repList").innerHTML = rows.map(r => { const p = people[r.reporter_id] || {}; return `<div class="rp ${r.status}">
+      <div class="t"><b>${E(p.name || "مجهول")} ${p.number ? `<small dir="ltr" style="color:var(--dim)">${E(p.number)}</small>` : ""}</b>
+      <span class="chip ${SN[r.status][1]}">${SN[r.status][0]}${r.claimed_name ? " • " + E(r.claimed_name) : ""}</span></div>
+      <p>📍 <b>${E(r.place)}</b></p>${r.details ? `<p>📝 ${E(r.details)}</p>` : ""}<div class="when">${ago(r.created_at)} • #${r.id}</div>
+      ${r.status !== "closed" ? `<div class="row" style="margin-top:10px">${r.status === "open" ? `<button class="btn" data-c="${r.id}">✋ استلام</button>` : ""}
+      <button class="btn ok" data-x="${r.id}">✅ إنهاء البلاغ</button></div>` : ""}</div>`; }).join("")
+      || `<p class="hint">${repStatus === "active" ? "ما فيه بلاغات مفتوحة 👌" : "ما فيه بلاغات منتهية"}</p>`;
+    const act = async (id, a) => { const { error } = await sb.rpc("report_action", { rid: +id, act: a }); if (error) toast("❌ " + error.message, true); else toast(a === "claim" ? "✋ استلمت البلاغ" : "✅ انتهى البلاغ"); loadReports(); };
+    $$("#repList [data-c]").forEach(b => b.onclick = () => act(b.dataset.c, "claim"));
+    $$("#repList [data-x]").forEach(b => b.onclick = () => act(b.dataset.x, "close"));
+  }
+  const { data: mine } = await sb.from("reports").select("*").eq("reporter_id", me ? me.discord_id : (session.user.user_metadata.provider_id || "")).order("created_at", { ascending: false }).limit(10);
+  $("#myReps").innerHTML = (mine || []).map(r => `<div class="rp ${r.status}" style="margin-bottom:8px"><div class="t"><b>${KN[r.kind]}</b>
+    <span class="chip ${SN[r.status][1]}">${SN[r.status][0]}${r.claimed_name ? " • " + E(r.claimed_name) : ""}</span></div><p>📍 ${E(r.place)}</p><div class="when">${ago(r.created_at)}</div></div>`).join("")
+    || `<p class="hint" style="padding:20px">ما سويت بلاغات</p>`;
+}
+
+// ================= 🚨 المطلوبين =================
+let wShow = "active";
+$$("#wFilter button").forEach(b => b.onclick = () => { wShow = b.dataset.w; $$("#wFilter button").forEach(x => x.classList.toggle("on", x === b)); loadWanted(); });
+$("#wGo").onclick = async () => {
+  const name = $("#wName").value.trim(), photo = $("#wPhoto").value.trim();
+  if (!name) return toast("اكتب الاسم", true);
+  if (photo && !/^https:\/\//.test(photo)) return toast("رابط الصورة لازم يبدأ بـ https://", true);
+  $("#wGo").disabled = true;
+  const { error } = await sb.from("wanted").insert({ name, photo_url: photo || null, reason: $("#wReason").value.trim() || null,
+    danger: $("#wDanger").value, reward: Math.max(0, parseInt($("#wReward").value) || 0), created_by_name: (session.user.user_metadata.full_name || null) });
+  $("#wGo").disabled = false;
+  if (error) return toast("❌ " + (error.message.includes("row-level") ? "للقائد والعدل بس" : error.message), true);
+  ["#wName", "#wPhoto", "#wReason", "#wReward"].forEach(i => $(i).value = ""); toast("🚨 انضاف للمطلوبين"); loadWanted();
+};
+async function loadWanted() {
+  const mgr = isStaff();
+  $("#wForm").hidden = !mgr; $("#wFilter").hidden = !(mgr || isPolice());
+  const { data } = await sb.from("wanted").select("*").eq("status", wShow).order(wShow === "caught" ? "caught_at" : "created_at", { ascending: false }).limit(60);
+  $("#wList").innerHTML = (data || []).map(w => `<div class="wc ${E(w.danger)} ${w.status === "caught" ? "caught" : ""}"><span class="stamp">${w.status === "caught" ? "CAUGHT" : "WANTED"}</span>
+    <div class="pic" ${w.photo_url ? `style="background-image:url('${imgUrl(w.photo_url)}')"` : ""}>${w.photo_url ? "" : "👤"}</div>
+    <div class="i"><h4>${E(w.name)}</h4><p>${DG[w.danger] || ""}${w.reward > 0 ? ` • 💰 ${money(w.reward)}` : ""}</p>${w.reason ? `<p>📝 ${E(w.reason)}</p>` : ""}
+    <p style="font-size:12px">${w.status === "caught" ? "✅ انمسك " + ago(w.caught_at) : "🕐 " + ago(w.created_at)}${w.created_by_name ? " • " + E(w.created_by_name) : ""}</p>
+    ${mgr ? `<div class="row" style="margin-top:8px">${w.status === "active" ? `<button class="btn ok" data-caught="${w.id}">✅ انمسك</button>` : ""}<button class="btn g" data-del="${w.id}">🗑️</button></div>` : ""}</div></div>`).join("")
+    || `<p class="hint" style="grid-column:1/-1">${wShow === "active" ? "ما فيه مطلوبين الحين ✅" : "ما فيه أحد"}</p>`;
+  $$("#wList [data-caught]").forEach(b => b.onclick = async () => {
+    const { error } = await sb.from("wanted").update({ status: "caught", caught_at: new Date().toISOString() }).eq("id", b.dataset.caught);
+    error ? toast("❌ " + error.message, true) : toast("✅ انشال من قائمة المطلوبين"); loadWanted(); });
+  $$("#wList [data-del]").forEach(b => b.onclick = async () => { if (!confirm("تحذفه نهائياً؟")) return;
+    const { error } = await sb.from("wanted").delete().eq("id", b.dataset.del); error ? toast("❌ " + error.message, true) : toast("🗑️ انحذف"); loadWanted(); });
+}
+
+// ================= 🗂️ MDT =================
+let files = [], moneyMap = {}, finesAll = [], mFilter = "all", picked = null;
+$("#mSearch").oninput = () => drawList();
+$$("#mFilter button").forEach(b => b.onclick = () => { mFilter = b.dataset.f; $$("#mFilter button").forEach(x => x.classList.toggle("on", x === b)); drawList(); });
+const charName = c => `${c.first_name || ""} ${c.last_name || ""}`.trim();
+async function loadMdt(keep) {
+  if (!isStaff()) return;
+  const [f, m, fi] = await Promise.all([sb.from("mdt_files").select("*").limit(2000), sb.from("mdt_money").select("*").limit(2000),
+    sb.from("fines").select("*").order("created_at", { ascending: false }).limit(1000)]);
+  files = f.data || []; moneyMap = Object.fromEntries((m.data || []).map(x => [x.discord_id, x])); finesAll = fi.data || [];
+  drawList();
+  if (picked) drawFile(picked);
+  else if (!files.length) $("#mFile").innerHTML = `<div class="file"><p class="hint">ما فيه ملفات للحين.<br>تأكد إن البوت شغال وفيه آخر تحديث (يرفع الملفات كل 30 ثانية).</p></div>`;
+}
+function drawList() {
+  const q = $("#mSearch").value.trim().toLowerCase();
+  const list = files.filter(p => {
+    const s = p.status || {};
+    if (mFilter === "jail" && !s.jailed) return false;
+    if (mFilter === "frozen" && !s.frozen) return false;
+    if (mFilter === "fines" && !s.fines_open) return false;
+    if (mFilter === "duty" && !s.on_duty) return false;
+    if (!q) return true;
+    return [p.name, p.discord_id, ...(p.characters || []).flatMap(c => [charName(c), c.id_number])].some(x => String(x || "").toLowerCase().includes(q));
+  }).sort((a, b) => (b.status.jailed - a.status.jailed) || (b.status.frozen - a.status.frozen) || String(a.name || "").localeCompare(String(b.name || "")));
+  $("#mList").innerHTML = list.slice(0, 200).map(p => { const s = p.status || {};
+    const ic = (s.jailed ? "⛓️" : "") + (s.frozen ? "🧊" : "") + (s.fines_open ? "🧾" : "") + ((s.blocked || []).length ? "⛔" : "") + (s.on_duty ? "👮" : "");
+    const ch = (p.characters || []).map(charName).filter(Boolean)[0];
+    return `<button class="pp ${picked === p.discord_id ? "on" : ""}" data-id="${E(p.discord_id)}">${av(p.avatar, p.name)}<div class="c"><b>${E(p.name || p.discord_id)}</b><small>${E(ch || "بدون هوية")}</small></div><span class="ic">${ic}</span></button>`; }).join("")
+    || `<p class="hint">ما لقيت أحد</p>`;
+  $$("#mList .pp").forEach(b => b.onclick = () => { picked = b.dataset.id; drawList(); drawFile(picked);
+    if (innerWidth < 860) $("#mFile").scrollIntoView({ behavior: "smooth" }); });
+}
+function drawFile(id) {
+  const p = files.find(x => x.discord_id === id); if (!p) return;
+  const s = p.status || {}, mo = moneyMap[id], J = isJustice(), C = has("chief");
+  const fines = finesAll.filter(f => f.uid === id);
+  const st = [s.jailed && `<span class="chip r">⛓️ مسجون ${s.life ? "مؤبد" : "• باقي " + left(s.jail_until)}</span>`,
+    s.frozen && `<span class="chip bl">🧊 مجمد ${s.frozen_until ? "لين " + dateT(s.frozen_until) : "(لين يفكه العدل)"}</span>`,
+    ...(s.blocked || []).map(k => `<span class="chip r">⛔ ${SVC[k] || k}</span>`),
+    s.on_duty && `<span class="chip gr">👮 على رأس العمل</span>`].filter(Boolean).join(" ") || `<span class="chip gr">✅ سليم</span>`;
+  const jailOpts = [["30m","30 دقيقة"],["1h","ساعة"],["2h","ساعتين"],["5h","5 ساعات"],["12h","12 ساعة"],["1d","يوم"],["2d","يومين"],["3d","3 أيام"]]
+    .map(([v, n]) => `<option value="${v}">${n}</option>`).join("") + (J ? `<option value="life">⚠️ مؤبد</option>` : "");
+  $("#mFile").innerHTML = `<div class="file">
+    <div class="fh">${av(p.avatar, p.name)}<div><h3>${E(p.name || "؟")}</h3><small>ID: ${E(p.discord_id)}</small></div></div>
+    <div class="row">${st}</div>
+    ${s.jailed && s.jail_reason ? `<p style="color:var(--dim);font-size:13.5px;margin-top:6px">⛓️ سبب السجن: ${E(s.jail_reason)}</p>` : ""}
+    ${s.frozen && s.frozen_reason ? `<p style="color:var(--dim);font-size:13.5px">🧊 سبب التجميد: ${E(s.frozen_reason === "fines" ? "مخالفات غير مسددة" : s.frozen_reason)}</p>` : ""}
+    <div class="sec"><h4>🪪 الشخصيات</h4><div class="kv">${(p.characters || []).map(c => `<div><small>#${E(c.slot)} ${E(c.id_number || "")}</small><b style="direction:rtl">${E(charName(c) || "-")}</b>${c.birth || c.dob ? `<small>${E(c.birth || c.dob)}</small>` : ""}</div>`).join("") || "<div><b>بدون هوية</b></div>"}</div></div>
+    <div class="sec"><h4>🏦 المال</h4>${mo ? `<div class="kv"><div><small>البنك</small><b>${money(mo.bank)}</b></div><div><small>الكاش</small><b>${money(mo.cash)}</b></div><div><small>القرض</small><b>${money(mo.loan)}</b></div></div>` : `<p class="hint" style="padding:8px">🔒 للعدل بس</p>`}</div>
+    <div class="sec"><h4>🧾 المخالفات (${fines.length})</h4>${fines.slice(0, 15).map(f => `<div class="li"><span>${E(f.name)} — <b>${money(f.amount)}</b><br><small>${E(f.sector || "")} ${f.officer ? "• " + E(f.officer) : ""} • ${dateT(f.created_at)}</small></span><span class="chip ${FS[f.status] ? FS[f.status][1] : ""}">${FS[f.status] ? FS[f.status][0] : E(f.status)}</span></div>`).join("") || `<p style="color:var(--dim)">ما عليه مخالفات</p>`}</div>
+    <div class="sec"><h4>📜 السجل الجنائي (${(p.record || []).length})</h4>${(p.record || []).slice().reverse().slice(0, 20).map(r => `<div class="li"><span>${E(r.n)}</span><small>${dateT(r.t)}${r.by ? " • " + E(r.by) : ""}</small></div>`).join("") || `<p style="color:var(--dim)">نظيف ✅</p>`}</div>
+    <div class="sec"><h4>⚡ الإجراءات ${J ? "" : `<small style="color:var(--dim);font-weight:700">(صلاحيات قائد الشرطة)</small>`}</h4><div class="acts">
+      <div class="act"><h5>⛓️ السجن</h5>${s.jailed ? `<button class="btn ok" id="aUnjail" ${s.life && !J ? "disabled" : ""}>🔓 فك السجن</button>${s.life && !J ? `<small style="color:var(--dim);display:block">المؤبد يفكه العدل بس</small>` : ""}`
+        : `<select class="sel" id="aJailT">${jailOpts}</select><input class="in" id="aJailR" maxlength="200" placeholder="السبب"><button class="btn" id="aJail">⛓️ سجن</button>`}</div>
+      <div class="act"><h5>🧊 الحساب البنكي</h5>${s.frozen ? (J ? `<button class="btn ok" id="aUnfreeze">✅ فك التجميد</button>` : `<small style="color:var(--dim)">فك التجميد للعدل بس</small>`)
+        : `<input class="in" id="aFrR" maxlength="200" placeholder="السبب"><button class="btn b" id="aFreeze">🧊 تجميد ${J ? "" : "24 ساعة"}</button>`}</div>
+      ${J ? `<div class="act"><h5>⛔ الخدمات <small style="color:var(--dim);font-weight:700">(اضغط عشان توقف/تشغل)</small></h5><div class="svc">${Object.entries(SVC).map(([k, n]) =>
+        `<button data-svc="${k}" class="${(s.blocked || []).includes(k) ? "off" : ""}">${(s.blocked || []).includes(k) ? "⛔ " : ""}${n}</button>`).join("")}</div></div>
+      <div class="act"><h5>📜 إضافة للسجل</h5><input class="in" id="aRec" maxlength="200" placeholder="مثال: حكم بقضية سرقة"><button class="btn p" id="aRecGo">📜 إضافة</button></div>` : ""}
+    </div></div></div>`;
+  const reload = () => setTimeout(() => loadMdt(), 1500);
+  const B = s => $("#mFile " + s);
+  if (B("#aJail")) B("#aJail").onclick = () => { const r = $("#aJailR").value.trim(); if (!r) return toast("اكتب السبب", true);
+    const t = $("#aJailT").value; if (t === "life" && !confirm("متأكد؟ سجن مؤبد")) return; runBtn(B("#aJail"), "jail", { target_id: id, arg: t, reason: r }, reload); };
+  if (B("#aUnjail")) B("#aUnjail").onclick = () => confirm("تفك سجنه؟") && runBtn(B("#aUnjail"), "unjail", { target_id: id }, reload);
+  if (B("#aFreeze")) B("#aFreeze").onclick = () => { const r = $("#aFrR").value.trim(); if (!r) return toast("اكتب السبب", true); runBtn(B("#aFreeze"), "freeze", { target_id: id, reason: r }, reload); };
+  if (B("#aUnfreeze")) B("#aUnfreeze").onclick = () => runBtn(B("#aUnfreeze"), "unfreeze", { target_id: id }, reload);
+  if (B("#aRecGo")) B("#aRecGo").onclick = () => { const r = $("#aRec").value.trim(); if (r.length < 3) return toast("اكتب النص", true); runBtn(B("#aRecGo"), "record", { target_id: id, reason: r }, reload); };
+  $$("#mFile [data-svc]").forEach(b => b.onclick = () => runBtn(b, b.classList.contains("off") ? "unblock" : "block", { target_id: id, arg: b.dataset.svc }, reload));
+}
+
+// ================= ⚖️ المحكمة =================
+async function loadCourt() {
+  if (!isJustice()) return;
+  const { data } = await sb.from("fines").select("*").eq("status", "appeal").order("created_at", { ascending: true }).limit(100);
+  const rows = data || [];
+  const ids = [...new Set(rows.map(f => f.uid))];
+  const names = {};
+  if (ids.length) { const { data: fl } = await sb.from("mdt_files").select("discord_id,name,avatar").in("discord_id", ids); (fl || []).forEach(x => names[x.discord_id] = x); }
+  const bd = $("#bd-court"); if (bd) { bd.textContent = rows.length; bd.classList.toggle("on", rows.length > 0); }
+  $("#cList").innerHTML = rows.map(f => { const p = names[f.uid] || {}; return `<div class="rp claimed"><div class="t"><b>${av(p.avatar, p.name, "av")} ${E(p.name || f.uid)}</b><span class="chip y">#${E(String(f.id).slice(-5))}</span></div>
+    <p>🚨 <b>${E(f.name)}</b> — ${money(f.amount)} • 👮 ${E(f.officer || "-")} (${E(f.sector || "")})</p>
+    <p>📝 <b>سبب الاعتراض:</b> ${E(f.appeal || "-")}</p><div class="when">${dateT(f.created_at)}</div>
+    <div class="row" style="margin-top:10px"><button class="btn ok" data-ok="${E(f.id)}">✅ قبول الاعتراض</button><button class="btn" data-no="${E(f.id)}">❌ رفض (المبلغ يتضاعف)</button></div></div>`; }).join("")
+    || `<p class="hint">ما فيه اعتراضات تنتظر ⚖️</p>`;
+  $$("#cList [data-ok]").forEach(b => b.onclick = () => runBtn(b, "judge_ok", { arg: b.dataset.ok }, () => setTimeout(loadCourt, 1500)));
+  $$("#cList [data-no]").forEach(b => b.onclick = () => confirm("ترفض؟ المبلغ بيتضاعف") && runBtn(b, "judge_no", { arg: b.dataset.no }, () => setTimeout(loadCourt, 1500)));
+}
+
+// ---------- المباشر ----------
+let rT;
+const later = fn => { clearTimeout(rT); rT = setTimeout(fn, 600); };
+sb.channel("lc-mdt")
+  .on("postgres_changes", { event: "*", schema: "public", table: "reports" }, () => session && later(loadReports))
+  .on("postgres_changes", { event: "*", schema: "public", table: "wanted" }, () => tab === "wanted" && later(loadWanted))
+  .on("postgres_changes", { event: "*", schema: "public", table: "mdt_files" }, () => tab === "mdt" && later(loadMdt))
+  .on("postgres_changes", { event: "*", schema: "public", table: "fines" }, () => tab === "court" ? later(loadCourt) : tab === "mdt" && later(loadMdt))
+  .subscribe();
+setInterval(() => { if (session && tab === "reports") loadReports(); }, 30000);
+</script>
+</body>
+</html>
