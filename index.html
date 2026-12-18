@@ -124,14 +124,14 @@ img{max-width:100%;display:block}
 /* nav */
 nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,10,12,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:1px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:900;font-size:22px;letter-spacing:1px}
 .logo b{color:var(--red);text-shadow:0 0 18px rgba(227,36,43,.6)}
 .logo img{width:38px;height:38px;border-radius:10px;object-fit:cover}
 .links{display:flex;gap:4px}
-.links a{padding:8px 12px;border-radius:10px;font-size:14.5px;color:#ddd;font-weight:700;transition:.2s}
+.links a{white-space:nowrap;padding:8px 10px;border-radius:10px;font-size:14.5px;color:#ddd;font-weight:700;transition:.2s}
 .links a:hover{background:rgba(227,36,43,.15);color:#fff}
 .burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
-@media(max-width:900px){.links{position:fixed;top:64px;inset-inline:0;flex-direction:column;background:rgba(10,10,12,.97);padding:10px 4%;border-bottom:1px solid var(--line);display:none}
+@media(max-width:1240px){.links{position:fixed;top:64px;inset-inline:0;flex-direction:column;background:rgba(10,10,12,.97);padding:10px 4%;border-bottom:1px solid var(--line);display:none}
 .links.open{display:flex}.links a{padding:12px;font-size:16px}.burger{display:block}}
 /* hero */
 .hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
@@ -277,6 +277,20 @@ footer b{color:#fff}
 .tag2.ok{background:rgba(61,220,132,.15);color:#9ff0c4}.tag2.w{background:rgba(227,36,43,.18);color:#ffb3b3}
 .hint{color:var(--dim);font-size:14px;text-align:center;padding:20px}
 .reveal.show{opacity:1;transform:none}
+/* wanted */
+.wanted{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.wcard{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;position:relative}
+.wcard.high{border-color:var(--red)}.wcard.medium{border-color:#ff8a00}
+.wcard .pic{aspect-ratio:4/5;background:#0f0f13 center/cover;display:flex;align-items:center;justify-content:center;font-size:70px}
+.wcard .stamp{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:8px;letter-spacing:2px;transform:rotate(4deg)}
+.wcard .in{padding:12px 14px}.wcard h4{font-size:18px;font-weight:900}.wcard p{color:var(--dim);font-size:13.5px}
+.wcard .rw{color:var(--gold);font-weight:900;direction:ltr;display:inline-block}
+.fine{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.fine:last-child{border:0}.fine small{color:var(--dim)}
+.sbtn{font:900 13.5px Cairo,sans-serif;padding:7px 14px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.sbtn.g{background:#2a2a32}.sbtn:disabled{opacity:.5}
+.mdtlink{display:none;background:#1f3a8a!important;color:#fff!important}
+.mdtlink.on{display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -286,7 +300,7 @@ footer b{color:#fff}
   <a class="logo" href="#top"><img src="crown.jpg" alt=""><span><b>LC</b> Legend City</span></a>
   <div class="links" id="links">
     <a href="#live">مباشر</a><a href="#account">حسابي</a><a href="#start">كيف تبدأ</a><a href="#systems">الأنظمة</a><a href="#sectors">القطاعات</a>
-    <a href="#territory">السيطرة</a><a href="#shop">المتجر</a><a href="#codes">أكواد الراديو</a><a href="#rules">القوانين</a><a href="#" onclick="document.getElementById('phFab').click();return false">📱 الجوال</a>
+    <a href="#territory">السيطرة</a><a href="#shop">المتجر</a><a href="#codes">أكواد الراديو</a><a href="#rules">القوانين</a><a href="#wanted">المطلوبين</a><a href="mdt.html" class="mdtlink" id="mdtLink">🖥️ MDT</a><a href="#" onclick="document.getElementById('phFab').click();return false">📱 الجوال</a>
   </div>
   <button class="login" id="loginBtn">دخول بديسكورد</button>
   <button class="burger" id="burger" aria-label="القائمة">☰</button>
@@ -357,7 +371,12 @@ footer b{color:#fff}
   </div>
 </div></section>
 
-<section class="alt" id="territory"><div class="wrap">
+<section class="alt" id="wanted"><div class="wrap">
+  <div class="head reveal"><small>MOST WANTED</small><h3>المطلوبين للعدالة 🚨</h3><p>شفت أحد منهم؟ بلّغ الشرطة من الجوال 📱 ← الطوارئ</p></div>
+  <div class="wanted" id="wantedList"><p class="hint">ما فيه مطلوبين الحين ✅</p></div>
+</div></section>
+
+<section id="territory"><div class="wrap">
   <div class="head reveal"><small>TERRITORY</small><h3>خريطة السيطرة</h3><p>اضغط على أي منطقة عشان تشوف تفاصيلها</p></div>
   <div class="mapbox">
     <div class="map reveal" id="map"><img src="map_ls.jpg" alt="خريطة لوس سانتوس"><div class="tip" id="tip"></div></div>
@@ -550,7 +569,7 @@ function drawZones(rows) {
     if (z.owner && z.color) { p.style.background = "#" + z.color; p.style.borderColor = "#fff"; p.style.boxShadow = `0 0 0 4px rgba(0,0,0,.35),0 0 14px #${z.color}`; }
     else { p.style.background = ""; p.style.boxShadow = ""; } });
 }
-const RN = {admin:"👑 الإدارة", lspd:"🚓 LSPD", soc:"🦅 SOC", ems:"🚑 مسعف", justice:"⚖️ العدل"};
+const RN = {chief:"⭐ قائد الشرطة", admin:"👑 الإدارة", lspd:"🚓 LSPD", soc:"🦅 SOC", ems:"🚑 مسعف", justice:"⚖️ العدل"};
 const roleName = r => RN[r] || (r.startsWith("boss:") ? "👑 قائد " + r.slice(5).toUpperCase() : r.startsWith("gang:") ? "🔥 " + r.slice(5).toUpperCase() : r);
 let me = null, timer = null;
 function drawAccount(p, user) {
@@ -567,13 +586,51 @@ function drawAccount(p, user) {
       <div id="timers"></div></div>
     <div class="card"><h4>🪪 شخصياتي</h4><div class="chars">${chars}</div></div>
     <div class="card"><h4>🎒 حقيبتي</h4><ul class="list">${bag}</ul></div>
-    <div class="card"><h4>🧾 آخر العمليات</h4><ul class="list">${tx}</ul></div></div>`;
+    <div class="card"><h4>🧾 آخر العمليات</h4><ul class="list">${tx}</ul></div>
+    <div class="card"><h4>⚖️ مخالفاتي</h4><div id="myFines"><p class="hint">جاري التحميل...</p></div></div></div>`;
+  loadFines(p.discord_id);
   clearInterval(timer);
   const tick = () => { const el = $("#timers"); if (!el) return; let h = "";
     if (p.craft_end && new Date(p.craft_end) > Date.now()) h += `<div class="timer">⚒️ تصنيعك شغال • باقي <b>${left(p.craft_end)}</b></div>`;
     if (p.weed_next && new Date(p.weed_next) > Date.now()) h += `<div class="timer">🌿 الزرعة الجاية بعد <b>${left(p.weed_next)}</b></div>`;
     el.innerHTML = h; };
   tick(); timer = setInterval(tick, 1000);
+}
+// أوامر للبوت (ينفذها خلال ثواني)
+async function webAction(action, f = {}) {
+  const { data, error } = await sb.from("web_actions").insert({ action, ...f }).select("id").single();
+  if (error) throw new Error(error.message.includes("row-level") ? "ما عندك صلاحية" : error.message);
+  for (let i = 0; i < 25; i++) {
+    await new Promise(r => setTimeout(r, 2000));
+    const { data: a } = await sb.from("web_actions").select("status,result").eq("id", data.id).single();
+    if (a && (a.status === "done" || a.status === "error")) { if (a.status === "error") throw new Error(a.result || "ما تنفذ"); return a.result; }
+  }
+  throw new Error("البوت ما رد. تأكد إنه شغال وجرب بعد شوي");
+}
+window.LC_ACT = webAction;
+const FS = { unpaid: ["⏳ غير مسددة", "w"], appeal: ["⚖️ في المحكمة", ""], paid: ["✅ مسددة", "ok"], cancelled: ["🗑️ ملغية", "ok"] };
+async function loadFines(uid) {
+  const box = $("#myFines"); if (!box || !uid) return;
+  const { data } = await sb.from("fines").select("*").eq("uid", uid).order("created_at", { ascending: false }).limit(20);
+  box.innerHTML = (data || []).map(f => `<div class="fine"><div><b>${esc(f.name)}</b> <span class="q" style="color:var(--red2);font-weight:900">${money(f.amount)}</span><br>
+    <small>${esc(f.sector || "")} ${f.officer ? "• " + esc(f.officer) : ""}${f.status === "unpaid" && f.due ? ` • آخر موعد ${new Date(f.due).toLocaleDateString("ar-SA-u-ca-gregory")}` : ""}</small></div>
+    ${f.status === "unpaid" ? `<div style="display:flex;gap:6px"><button class="sbtn" data-pay="${esc(f.id)}">💳 سداد</button><button class="sbtn g" data-app="${esc(f.id)}">⚖️ اعتراض</button></div>`
+      : `<span class="tag2 ${FS[f.status] ? FS[f.status][1] : ""}">${FS[f.status] ? FS[f.status][0] : esc(f.status)}</span>`}</div>`).join("")
+    || `<p class="hint">ما عليك مخالفات ✅</p>`;
+  const run = async (b, action, extra) => { b.disabled = true; const t = b.textContent; b.textContent = "⏳";
+    try { alert(await webAction(action, extra)); } catch (e) { alert("❌ " + e.message); }
+    b.disabled = false; b.textContent = t; loadFines(uid); };
+  box.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => confirm("تسدد المخالفة من بنكك؟") && run(b, "pay_fine", { arg: b.dataset.pay }));
+  box.querySelectorAll("[data-app]").forEach(b => b.onclick = () => { const r = prompt("سبب الاعتراض؟ (يوصل للمحكمة)"); if (r && r.trim().length >= 5) run(b, "appeal_fine", { arg: b.dataset.app, reason: r.trim() }); else if (r !== null) alert("اكتب سبب أوضح"); });
+}
+// المطلوبين
+const DG = { high: "🔴 خطير جداً", medium: "🟠 خطير", low: "🟡 عادي" };
+async function drawWanted() {
+  const { data } = await sb.from("wanted").select("*").eq("status", "active").order("created_at", { ascending: false });
+  $("#wantedList").innerHTML = (data || []).map(w => `<div class="wcard ${esc(w.danger)}"><span class="stamp">WANTED</span>
+    <div class="pic" ${w.photo_url ? `style="background-image:url('${esc(w.photo_url.replace(/'/g, "%27"))}')"` : ""}>${w.photo_url ? "" : "👤"}</div>
+    <div class="in"><h4>${esc(w.name)}</h4><p>${DG[w.danger] || ""}${w.reward > 0 ? ` • مكافأة <span class="rw">${money(w.reward)}</span>` : ""}</p>${w.reason ? `<p>📝 ${esc(w.reason)}</p>` : ""}</div></div>`).join("")
+    || `<p class="hint">ما فيه مطلوبين الحين ✅</p>`;
 }
 async function drawSectors(p) {
   const roles = (p && p.roles) || [], admin = roles.includes("admin");
@@ -601,11 +658,14 @@ async function drawSectors(p) {
 }
 async function loadMe(session) {
   const btn = $("#loginBtn");
-  if (!session) { me = null; btn.textContent = "دخول بديسكورد"; drawAccount(null, null); drawSectors(null); return; }
+  if (!session) { me = null; btn.textContent = "دخول بديسكورد"; $("#mdtLink").classList.remove("on"); drawAccount(null, null); drawSectors(null); return; }
   const u = session.user, av = u.user_metadata.avatar_url;
   btn.innerHTML = `${av ? `<img src="${esc(av)}" alt="">` : ""}خروج`;
   const { data } = await sb.from("players").select("*").maybeSingle();
   me = data; drawAccount(data, u); drawSectors(data);
+  const rl = (data && data.roles) || [];
+  $("#mdtLink").classList.toggle("on", rl.some(r => ["lspd","soc","ems","chief","justice","admin"].includes(r)));
+  try { const go = localStorage.getItem("lc_after_login"); if (go) { localStorage.removeItem("lc_after_login"); location.replace(go); } } catch (e) {}
 }
 if (sb) {
   $("#loginBtn").onclick = async () => {
@@ -617,13 +677,15 @@ if (sb) {
   (async () => {
     const [t, c, z] = await Promise.all([sb.from("trip_state").select("*").eq("id", 1).maybeSingle(),
       sb.from("online_counts").select("*"), sb.from("zones").select("*")]);
-    drawTrip(t.data); drawCounts(c.data || []); drawZones(z.data || []);
+    drawTrip(t.data); drawCounts(c.data || []); drawZones(z.data || []); drawWanted();
     let counts = c.data || [];
     sb.channel("lc-live")
       .on("postgres_changes", { event: "*", schema: "public", table: "trip_state" }, x => drawTrip(x.new))
       .on("postgres_changes", { event: "*", schema: "public", table: "online_counts" }, x => {
         counts = counts.filter(r => r.key !== x.new.key).concat([x.new]); drawCounts(counts); })
       .on("postgres_changes", { event: "*", schema: "public", table: "zones" }, x => drawZones([x.new]))
+      .on("postgres_changes", { event: "*", schema: "public", table: "wanted" }, () => drawWanted())
+      .on("postgres_changes", { event: "*", schema: "public", table: "fines" }, () => me && loadFines(me.discord_id))
       .subscribe();
     setInterval(async () => { const { data } = await sb.from("trip_state").select("*").eq("id", 1).maybeSingle(); drawTrip(data);
       if (me) loadMe((await sb.auth.getSession()).data.session); }, 60000);
@@ -741,7 +803,17 @@ function badge() {
 }
 function needLogin() {
   if (!session) { screen("الجوال", `<p class="ph-hint">🔒 سجّل دخول بديسكورد من فوق عشان تشغّل جوالك</p>`); return true; }
-  if (!me) { screen("الجوال", `<p class="ph-hint">📵 ما عندك شريحة للحين<br>لازم تكون مفعّل وعندك هوية في الديسكورد، وبعدها بدقيقة يشتغل جوالك</p>`); return true; }
+  if (!me) {
+    screen("الجوال", `<div class="ph-hint" style="padding-top:60px"><div style="font-size:64px">📶</div><b style="font-size:19px;color:#fff">ما عندك شريحة</b><br>
+      استلم شريحتك مجاناً وياخذ جوالك رقم خاص فيك</div>
+      <button class="ph-btn" id="simGo" style="width:100%">📶 استلم شريحتك</button><p class="ph-hint" id="simErr" style="padding:12px"></p>`);
+    q("simGo").onclick = async () => { q("simGo").disabled = true; q("simGo").textContent = "⏳ جاري التفعيل...";
+      const { data, error } = await SB.rpc("phone_init");
+      if (error) { q("simGo").disabled = false; q("simGo").textContent = "📶 جرّب مرة ثانية"; q("simErr").textContent = "❌ " + error.message; return; }
+      me = data; people[me.discord_id] = me; icons(); countUnread();
+      toast(`<b>✅ اشتغلت شريحتك</b>رقمك: <span dir="ltr">${E(me.number)}</span>`);
+      const k = cur; home(); if (k) open(k); };
+    return true; }
   return false;
 }
 
