@@ -145,7 +145,7 @@ label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px;font-weigh
   <section class="pane" id="p-mdt">
     <div class="mdt">
       <div>
-        <input class="in" id="mSearch" type="search" placeholder="🔍 ابحث بالاسم أو الايدي أو رقم الهوية">
+        <input class="in" id="mSearch" type="search" placeholder="🔍 ابحث بالاسم أو الايدي أو الهوية أو اللوحة">
         <div class="filters" id="mFilter"><button data-f="all" class="on">الكل</button><button data-f="jail">⛓️ مساجين</button><button data-f="frozen">🧊 مجمدين</button><button data-f="fines">🧾 مخالفات</button><button data-f="duty">👮 على الدوام</button></div>
         <div class="list" id="mList"></div>
       </div>
@@ -257,8 +257,9 @@ async function boot(s) {
   $("#gate").hidden = true; $("#tabs").hidden = false;
   drawTabs();
 }
-sb.auth.onAuthStateChange((_e, s) => { if ((s && s.user.id) !== (session && session.user.id)) boot(s); });
-sb.auth.getSession().then(({ data }) => { if (!data.session) boot(null); });
+// ⚠️ لا تنادي Supabase داخل onAuthStateChange مباشرة (يعلّق الصفحة) — نأجلها بـ setTimeout
+let started = false;
+sb.auth.onAuthStateChange((_e, s) => { if (!started || (s && s.user.id) !== (session && session.user.id)) { started = true; session = s; setTimeout(() => boot(s), 0); } });
 
 async function loadPeople(ids) {
   const need = [...new Set(ids)].filter(i => i && !people[i]);
@@ -357,6 +358,9 @@ let files = [], moneyMap = {}, finesAll = [], mFilter = "all", picked = null;
 $("#mSearch").oninput = () => drawList();
 $$("#mFilter button").forEach(b => b.onclick = () => { mFilter = b.dataset.f; $$("#mFilter button").forEach(x => x.classList.toggle("on", x === b)); drawList(); });
 const charName = c => `${c.first_name || ""} ${c.last_name || ""}`.trim();
+const PEN = {"ا":"A","ب":"B","ح":"J","د":"D","ر":"R","س":"S","ص":"X","ط":"T","ع":"E","ق":"G","ك":"K","ل":"L","م":"Z","ن":"N","ه":"H","و":"U","ى":"V"};
+const plateEn = v => `${v.d} ${String(v.l || "").split(" ").reverse().map(c => PEN[c] || "?").join("")}`;
+const VST = { ok: ["✅ سليمة", "gr"], stolen: ["🚨 مسروقة", "r"], impounded: ["🚧 محجوزة", "y"] };
 async function loadMdt(keep) {
   if (!isStaff()) return;
   const [f, m, fi] = await Promise.all([sb.from("mdt_files").select("*").limit(2000), sb.from("mdt_money").select("*").limit(2000),
@@ -375,8 +379,10 @@ function drawList() {
     if (mFilter === "fines" && !s.fines_open) return false;
     if (mFilter === "duty" && !s.on_duty) return false;
     if (!q) return true;
-    return [p.name, p.discord_id, ...(p.characters || []).flatMap(c => [charName(c), c.id_number])].some(x => String(x || "").toLowerCase().includes(q));
-  }).sort((a, b) => (b.status.jailed - a.status.jailed) || (b.status.frozen - a.status.frozen) || String(a.name || "").localeCompare(String(b.name || "")));
+    const qq = q.replace(/\s+/g, "");
+    return [p.name, p.discord_id, ...(p.characters || []).flatMap(c => [charName(c), c.id_number])].some(x => String(x || "").toLowerCase().includes(q))
+      || (p.vehicles || []).some(v => [String(v.l || "").replace(/\s+/g, "") + v.d, v.d + String(v.l || "").replace(/\s+/g, ""), plateEn(v).replace(/\s+/g, "").toLowerCase()].some(x => qq && x.includes(qq)));
+  }).sort((a, b) => { const A = a.status || {}, Bs = b.status || {}; return (!!Bs.jailed - !!A.jailed) || (!!Bs.frozen - !!A.frozen) || String(a.name || "").localeCompare(String(b.name || "")); });
   $("#mList").innerHTML = list.slice(0, 200).map(p => { const s = p.status || {};
     const ic = (s.jailed ? "⛓️" : "") + (s.frozen ? "🧊" : "") + (s.fines_open ? "🧾" : "") + ((s.blocked || []).length ? "⛔" : "") + (s.on_duty ? "👮" : "");
     const ch = (p.characters || []).map(charName).filter(Boolean)[0];
@@ -401,6 +407,7 @@ function drawFile(id) {
     ${s.jailed && s.jail_reason ? `<p style="color:var(--dim);font-size:13.5px;margin-top:6px">⛓️ سبب السجن: ${E(s.jail_reason)}</p>` : ""}
     ${s.frozen && s.frozen_reason ? `<p style="color:var(--dim);font-size:13.5px">🧊 سبب التجميد: ${E(s.frozen_reason === "fines" ? "مخالفات غير مسددة" : s.frozen_reason)}</p>` : ""}
     <div class="sec"><h4>🪪 الشخصيات</h4><div class="kv">${(p.characters || []).map(c => `<div><small>#${E(c.slot)} ${E(c.id_number || "")}</small><b style="direction:rtl">${E(charName(c) || "-")}</b>${c.birth || c.dob ? `<small>${E(c.birth || c.dob)}</small>` : ""}</div>`).join("") || "<div><b>بدون هوية</b></div>"}</div></div>
+    <div class="sec"><h4>🚗 المركبات (${(p.vehicles || []).length})</h4>${(p.vehicles || []).map(v => `<div class="li"><span>${E(v.name)}<br><small dir="ltr">🔢 ${E(v.l)} ${E(v.d)} • ${E(plateEn(v))}</small></span><span class="chip ${VST[v.status] ? VST[v.status][1] : ""}">${VST[v.status] ? VST[v.status][0] : E(v.status)}</span></div>`).join("") || `<p style="color:var(--dim)">ما عنده مركبات</p>`}</div>
     <div class="sec"><h4>🏦 المال</h4>${mo ? `<div class="kv"><div><small>البنك</small><b>${money(mo.bank)}</b></div><div><small>الكاش</small><b>${money(mo.cash)}</b></div><div><small>القرض</small><b>${money(mo.loan)}</b></div></div>` : `<p class="hint" style="padding:8px">🔒 للعدل بس</p>`}</div>
     <div class="sec"><h4>🧾 المخالفات (${fines.length})</h4>${fines.slice(0, 15).map(f => `<div class="li"><span>${E(f.name)} — <b>${money(f.amount)}</b><br><small>${E(f.sector || "")} ${f.officer ? "• " + E(f.officer) : ""} • ${dateT(f.created_at)}</small></span><span class="chip ${FS[f.status] ? FS[f.status][1] : ""}">${FS[f.status] ? FS[f.status][0] : E(f.status)}</span></div>`).join("") || `<p style="color:var(--dim)">ما عليه مخالفات</p>`}</div>
     <div class="sec"><h4>📜 السجل الجنائي (${(p.record || []).length})</h4>${(p.record || []).slice().reverse().slice(0, 20).map(r => `<div class="li"><span>${E(r.n)}</span><small>${dateT(r.t)}${r.by ? " • " + E(r.by) : ""}</small></div>`).join("") || `<p style="color:var(--dim)">نظيف ✅</p>`}</div>
