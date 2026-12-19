@@ -35,7 +35,7 @@
 .ph-ic span.i{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .ph-dock{margin-top:auto;margin-bottom:16px;padding:12px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);display:flex;justify-content:space-around}
 .ph-dock .ph-ic small{display:none}
-.ph-app{position:absolute;inset:0;background:#0b0b0e;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.ph-app{position:absolute;inset:0;z-index:5;background:#0b0b0e;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .ph-app.open{transform:none}
 .ph-top{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 10px;border-bottom:1px solid #222}
 .ph-top h5{flex:1;font-size:19px;font-weight:900}
@@ -102,12 +102,65 @@
 .rp p{color:#ddd;font-size:14px;margin-top:4px;white-space:pre-wrap}
 .st{font-size:12px;padding:2px 10px;border-radius:10px;white-space:nowrap}
 .st.open{background:rgba(227,36,43,.2);color:#ffb3b3}.st.claimed{background:rgba(242,193,78,.18);color:var(--gold)}.st.closed{background:rgba(61,220,132,.15);color:#9ff0c4}
-.ph-toast{position:absolute;top:50px;left:10px;right:10px;z-index:9;background:rgba(30,30,36,.97);border-radius:18px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6);transform:translateY(-30px);opacity:0;visibility:hidden;transition:.3s;cursor:pointer;font-size:14px}
+.ph-toast{position:absolute;top:50px;left:10px;right:10px;z-index:20;background:rgba(30,30,36,.97);border-radius:18px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6);transform:translateY(-30px);opacity:0;visibility:hidden;transition:.3s;cursor:pointer;font-size:14px}
 .ph-toast.on{transform:none;opacity:1;visibility:visible}
 .ph-toast b{display:block}
 .ph-tabs{display:flex;gap:6px;margin-bottom:12px}
 .ph-tabs button{flex:1;font:900 14px Cairo,sans-serif;padding:8px;border-radius:12px;border:1px solid #2a2a32;background:#16161b;color:#ddd;cursor:pointer}
 .ph-tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+/* أيقونات LC */
+.ph-ic span.i{overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.18)}
+.ph-ic span.i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
+.ph-ic span.i svg{width:34px;height:34px;position:relative;z-index:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+/* لوحة LC */
+.lcp{display:inline-flex;direction:ltr;background:#fafaf8;border:3px solid #0e0e12;border-radius:10px;overflow:hidden;color:#0e0e12;font-weight:900;height:66px;width:250px;font-family:Cairo,sans-serif}
+.lcp .n,.lcp .t{flex:1;display:grid;grid-template-rows:1fr 1fr}.lcp .n{border-right:2px solid #0e0e12}
+.lcp .r{display:flex;justify-content:space-around;align-items:center;font-size:21px;line-height:1}.lcp .r+.r{border-top:2px solid #0e0e12}
+.lcp .s{width:54px;background:#c81620;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8.5px;gap:2px}
+.lcp .s img{width:28px;height:28px;border-radius:50%;border:1.5px solid #fff;object-fit:cover}
+.lcp.sm{transform:scale(.6);transform-origin:center;margin:-13px -50px}.lcp.big{transform:scale(1.18);margin:8px 0}
+/* مُعتمد */
+.gv-hero{background:linear-gradient(135deg,#1a1a20,#0d0d11);border:1px solid #2a2a32;border-radius:22px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.gv-hero img{width:56px;height:56px;border-radius:50%;border:3px solid var(--red);object-fit:cover}.gv-hero b{font-size:18px;display:block}.gv-hero small{color:var(--dim);display:block;font-size:12.5px}
+.gv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gv-s{background:#16161b;border:1px solid #23232a;border-radius:18px;padding:14px 4px;text-align:center;font:900 12.5px Cairo,sans-serif;color:#fff;cursor:pointer;position:relative}
+.gv-s b{display:block;font-size:28px;margin-bottom:4px}.gv-s i{font-style:normal;position:absolute;top:6px;left:6px;background:var(--red);border-radius:8px;font-size:10.5px;padding:0 6px}.gv-s i.gold{background:var(--gold);color:#000}
+.gv-al{background:rgba(227,36,43,.12);border:1px solid rgba(227,36,43,.4);border-radius:16px;padding:12px;margin-top:12px;font-size:13.5px}.gv-al small{color:var(--dim)}
+.gv-al.gold{background:rgba(242,193,78,.1);border-color:rgba(242,193,78,.4)}.gv-sp{display:flex;flex-wrap:wrap;justify-content:center}
+.gv-id{border-radius:22px;padding:16px;background:linear-gradient(135deg,#e3242b,#3a060a 75%);margin-bottom:12px}
+.gv-id .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.gv-id .h img{width:38px;height:38px;border-radius:50%}.gv-id .h b{letter-spacing:2px;font-size:13px}
+.gv-id .row{display:flex;gap:12px}.gv-id .ph{width:88px;height:108px;border-radius:12px;background:#111 url(crown.jpg) center/cover;border:2px solid #fff3;flex:none}
+.gv-id dl{flex:1;display:grid;gap:5px;font-size:13px}.gv-id dt{opacity:.75;font-size:11.5px}.gv-id dd{font-weight:900;direction:ltr;text-align:right}
+.gv-id .idn{margin-top:12px;text-align:center;letter-spacing:3px;font-weight:900;direction:ltr;background:#0005;border-radius:12px;padding:6px}
+.gv-list{background:#16161b;border-radius:16px}.gv-list div{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #23232a;font-size:14px}.gv-list div:last-child{border:0}.gv-list span{color:var(--dim)}
+.gv-car{background:#16161b;border:1px solid #23232a;border-radius:20px;overflow:hidden;margin-bottom:12px}
+.gv-car .img{height:130px;background:#0f0f13 center/cover;position:relative}.gv-car .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#16161b)}
+.gv-car .st{position:absolute;top:10px;right:10px;z-index:2;font-weight:900;background:#000a}.gv-car .st.ok{color:var(--green);border:1.5px solid var(--green)}
+.gv-car .st.bad{color:#ff6b5b;border:1.5px solid #ff6b5b}.gv-car .st.warn{color:var(--gold);border:1.5px solid var(--gold)}
+.gv-car .vip{position:absolute;top:10px;left:10px;z-index:2;background:var(--gold);color:#000;font-size:11.5px;font-weight:900;padding:2px 10px;border-radius:12px}
+.gv-car .in{padding:0 14px 14px;margin-top:-24px;position:relative;z-index:2}.gv-car h4{font-size:18px;margin-bottom:8px}.gv-car .pl{display:flex;justify-content:center;margin:4px 0 10px}
+.gv-car .meta{display:flex;gap:8px}.gv-car .meta div{flex:1;background:#0f0f13;border-radius:12px;padding:7px;text-align:center;font-size:11.5px;color:var(--dim)}.gv-car .meta b{display:block;color:#fff;direction:ltr}
+.ph-btn.gold{background:var(--gold);color:#000}.ph-btn.taxi{background:#f5c518;color:#000}
+.gv-pick{display:block;width:100%;background:#16161b;border:1px solid #2a2a32;border-radius:16px;padding:12px;margin-bottom:8px;cursor:pointer}
+.gv-auc{background:linear-gradient(160deg,#1b1408,#111115 60%);border:1.5px solid #6b5313;border-radius:22px;padding:14px;text-align:center;margin-bottom:12px}
+.gv-auc .tag{font-size:12px;font-weight:900;padding:3px 10px;border-radius:10px;background:rgba(242,193,78,.18);color:var(--gold)}
+.gv-auc .pl{display:flex;justify-content:center;margin:14px 0}.gv-auc .bid{font-size:28px;font-weight:900;color:var(--gold);direction:ltr}.gv-auc small{color:var(--dim)}
+.gv-auc .tmr{display:flex;justify-content:center;gap:8px;margin:10px 0}.gv-auc .tmr div{background:#0c0c10;border-radius:10px;padding:5px 10px;min-width:54px}.gv-auc .tmr b{display:block;font-size:19px}
+.gv-win{display:flex;align-items:center;gap:6px;background:#16161b;border-radius:14px;margin-bottom:6px;overflow:hidden}.gv-win div{flex:1}.gv-win b{display:block}.gv-win small{color:var(--gold);direction:ltr;display:block}
+.gv-l{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.gv-req{background:#1a1a20;border:1px solid #2f2f38;border-radius:18px;padding:14px;margin-bottom:12px}.gv-req p{font-size:14px;margin:6px 0 10px}
+.gv-sum{border-radius:20px;padding:16px;background:linear-gradient(135deg,#2a0b0d,#16161b);border:1px solid #4a1418;margin-bottom:12px}.gv-sum small{color:var(--dim)}.gv-sum b{display:block;font-size:28px;color:var(--red2);direction:ltr;text-align:right}
+.gv-tl{position:relative;padding-right:22px}.gv-tl:before{content:"";position:absolute;right:7px;top:6px;bottom:6px;width:2px;background:#2a2a32}
+.gv-tl .ev{position:relative;background:#16161b;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}.gv-tl .ev small{color:var(--dim);display:block;font-size:11.5px}
+.gv-tl .ev:before{content:"";position:absolute;right:-20px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #000}.gv-tl .ev.g:before{background:var(--green)}.gv-tl .ev.y:before{background:var(--gold)}
+/* تكسي */
+.tx-map{height:260px;background:url(map_ls.jpg) 40% 60%/180%;position:relative}.tx-map:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0b0b0e)}
+.tx-map span{position:absolute;font-size:28px;z-index:1;filter:drop-shadow(0 4px 6px #000)}
+.tx-sheet{padding:0 14px 20px;margin-top:-20px;position:relative;z-index:2}
+.tx-st{text-align:center;padding:24px 10px 14px}.tx-st .big{font-size:70px}.tx-st b{font-size:20px;display:block}.tx-st p{color:#ddd;margin-top:8px}
+.tx-drv{display:flex;align-items:center;gap:12px;background:#16161b;border-radius:18px;padding:12px;margin-bottom:12px}.tx-drv .av{width:50px;height:50px;border-radius:50%;background:#f5c518;display:flex;align-items:center;justify-content:center;font-size:26px}.tx-drv small{color:var(--dim);display:block}
+.em button[data-stolen]{font-size:16px;padding:14px}
 
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/400.css">
@@ -471,7 +524,7 @@ const RULES = ["احترام القادة والأعضاء — أي قلة أد�
  "قوانين ليجند ستي الأساسية فوق كل شي"];
 
 const $ = s => document.querySelector(s);
-const money = n => "$" + n.toLocaleString("en-US");
+const money = n => "$" + Number(n || 0).toLocaleString("en-US");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // القائمة
@@ -518,7 +571,7 @@ $("#safe").innerHTML = SAFE.map(s => `<span>${s}</span>`).join("");
 // المتجر
 for (const [k, items] of Object.entries(SHOP)) {
   $("#" + k).innerHTML = items.map(([n, p, img, note]) => {
-    const pic = img.startsWith("")
+    const pic = /\.(jpe?g|png|webp|gif)$/i.test(img)
       ? `<div class="pic ${k === "ikea" ? "contain" : ""}"><img src="${img}" alt="${esc(n)}"></div>`
       : `<div class="pic emoji">${img}</div>`;
     return `<div class="card item reveal show">${pic}<div class="in"><h4>${esc(n)}</h4><span class="price">${money(p)}</span></div>${note ? `<div class="note">${esc(note)}</div>` : ""}</div>`;
@@ -545,7 +598,7 @@ $("#ruleList").innerHTML = RULES.map(r => `<div class="rule reveal">${esc(r)}</d
 
 // ================= 🌐 الربط المباشر =================
 {
-const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? `${m} دقيقة` : `${Math.floor(m/60)} ساعة و ${m%60} دقيقة`; };
+const ago = t => { if (!t) return "شوي"; const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? `${m} دقيقة` : `${Math.floor(m/60)} ساعة و ${m%60} دقيقة`; };
 const left = t => { const s = Math.max(0, Math.round((new Date(t) - Date.now()) / 1000)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
 let sb = null;
 try { if (window.supabase && SB_URL && SB_KEY) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) {}
@@ -571,7 +624,7 @@ function drawZones(rows) {
 }
 const RN = {chief:"⭐ قائد الشرطة", admin:"👑 الإدارة", lspd:"🚓 LSPD", soc:"🦅 SOC", ems:"🚑 مسعف", justice:"⚖️ العدل"};
 const roleName = r => RN[r] || (r.startsWith("boss:") ? "👑 قائد " + r.slice(5).toUpperCase() : r.startsWith("gang:") ? "🔥 " + r.slice(5).toUpperCase() : r);
-let me = null, timer = null;
+let me = null, timer = null, curSession = null;
 function drawAccount(p, user) {
   const box = $("#accBox");
   if (!user) { box.innerHTML = `<p class="hint">🔒 سجّل دخول بديسكورد من الزر فوق</p>`; return; }
@@ -669,11 +722,11 @@ async function loadMe(session) {
 }
 if (sb) {
   $("#loginBtn").onclick = async () => {
-    const { data } = await sb.auth.getSession();
-    if (data.session) { await sb.auth.signOut(); return; }
+    if (curSession) { await sb.auth.signOut(); return; }
     await sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: location.origin + location.pathname } });
   };
-  sb.auth.onAuthStateChange((_e, s) => loadMe(s));
+  // ⚠️ لا تنادي Supabase داخل onAuthStateChange مباشرة (يعلّق الصفحة) — نأجلها بـ setTimeout
+  sb.auth.onAuthStateChange((_e, s) => { curSession = s; setTimeout(() => loadMe(s), 0); });
   (async () => {
     const [t, c, z] = await Promise.all([sb.from("trip_state").select("*").eq("id", 1).maybeSingle(),
       sb.from("online_counts").select("*"), sb.from("zones").select("*")]);
@@ -688,7 +741,7 @@ if (sb) {
       .on("postgres_changes", { event: "*", schema: "public", table: "fines" }, () => me && loadFines(me.discord_id))
       .subscribe();
     setInterval(async () => { const { data } = await sb.from("trip_state").select("*").eq("id", 1).maybeSingle(); drawTrip(data);
-      if (me) loadMe((await sb.auth.getSession()).data.session); }, 60000);
+      if (me) loadMe(curSession); }, 60000);
   })();
 } else { $("#loginBtn").style.display = "none"; }
 }
@@ -710,17 +763,32 @@ const hm = t => new Date(t).toLocaleTimeString("en-GB", {hour:"2-digit", minute:
 const isVid = u => /\.(mp4|webm|mov)(\?|$)/i.test(u || "");
 const media = u => !u ? "" : isVid(u) ? `<video src="${E(u)}" controls playsinline preload="metadata"></video>` : `<img src="${E(u)}" alt="" loading="lazy" onerror="this.remove()">`;
 
+const SV = (d, x = "") => `<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  x: SV('<path d="M18 26h64a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H46l-18 14V72H18a8 8 0 0 1-8-8V34a8 8 0 0 1 8-8z"/><path d="M38 40l24 18M62 40L38 58"/>'),
+  insta: SV('<rect x="14" y="20" width="72" height="60" rx="12"/><path d="M14 66l20-18 16 14 12-10 24 18"/><circle cx="66" cy="38" r="6"/>'),
+  tiktok: SV('<rect x="12" y="18" width="76" height="64" rx="16"/><path d="M42 36v28l22-14z" fill="#fff"/><path d="M12 30h76" stroke="#e3242b"/>'),
+  bank: SV('<path d="M12 38L50 16l38 22z"/><path d="M22 44v30M40 44v30M60 44v30M78 44v30M12 84h76"/>'),
+  gov: `<svg viewBox="0 0 100 100"><circle cx="50" cy="48" r="34" fill="none" stroke="#e3242b" stroke-width="8" stroke-dasharray="7 5"/><circle cx="50" cy="48" r="24" fill="#e3242b"/><path d="M38 48l9 9 16-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  taxi: `<svg viewBox="0 0 100 100"><path d="M18 60l6-18a8 8 0 0 1 8-6h36a8 8 0 0 1 8 6l6 18v14H18z" fill="#111"/><rect x="38" y="24" width="24" height="10" rx="3" fill="#111"/><path d="M30 50l4-10h32l4 10z" fill="#ffd43b"/><circle cx="32" cy="74" r="8" fill="#111" stroke="#ffd43b" stroke-width="4"/><circle cx="68" cy="74" r="8" fill="#111" stroke="#ffd43b" stroke-width="4"/></svg>`,
+  "911": SV('<path d="M28 74V52a22 22 0 0 1 44 0v22"/><path d="M18 84h64M50 12v8M22 22l6 6M78 22l-6 6"/><path d="M44 52a6 6 0 0 1 6-6"/>'),
+  reports: SV('<circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="18"/><path d="M50 50L74 26"/><circle cx="66" cy="62" r="4" fill="#fff"/>'),
+  settings: SV('<path d="M18 28h64M18 50h64M18 72h64"/><circle cx="36" cy="28" r="8" fill="#3a3a44"/><circle cx="64" cy="50" r="8" fill="#3a3a44"/><circle cx="42" cy="72" r="8" fill="#3a3a44"/>'),
+  msgs: SV('<path d="M50 16c20 0 36 13 36 30S70 76 50 76c-5 0-10-1-14-2L18 84l5-15C17 63 14 55 14 46c0-17 16-30 36-30z"/>'),
+  contacts: SV('<circle cx="50" cy="36" r="16"/><path d="M20 84c4-16 16-24 30-24s26 8 30 24"/>')};
 const APPS = [
-  {k:"x", n:"X", e:"𝕏", bg:"#000;border:1px solid #333"},
-  {k:"insta", n:"انستقرام", e:"📸", bg:"linear-gradient(45deg,#f9a825,#e1306c,#833ab4)"},
-  {k:"tiktok", n:"تيك توك", e:"🎵", bg:"#111;border:1px solid #333"},
-  {k:"bank", n:"البنك", e:"🏦", bg:"linear-gradient(135deg,#e3242b,#5a0a10)"},
-  {k:"911", n:"الطوارئ", e:"🚨", bg:"#c62828"},
-  {k:"reports", n:"البلاغات", e:"📡", bg:"#1f3a8a", only:"duty"},
-  {k:"settings", n:"الإعدادات", e:"⚙️", bg:"#3a3a44"}];
+  {k:"x", n:"X", bg:"linear-gradient(160deg,#2a2a33,#0b0b0e)"},
+  {k:"insta", n:"انستقرام", bg:"linear-gradient(150deg,#ff5f6d,#c2185b)"},
+  {k:"tiktok", n:"تيك توك", bg:"linear-gradient(160deg,#1b1b22,#000)"},
+  {k:"bank", n:"البنك", bg:"linear-gradient(150deg,#ff3b3b,#7a0a10)"},
+  {k:"gov", n:"مُعتمد", bg:"radial-gradient(circle at 30% 20%,#3a0c10,#0b0b0e 70%)"},
+  {k:"taxi", n:"تكسي LC", bg:"linear-gradient(160deg,#ffd43b,#f5b700)"},
+  {k:"911", n:"الطوارئ", bg:"linear-gradient(150deg,#ff4040,#8a0b0b)"},
+  {k:"reports", n:"البلاغات", bg:"linear-gradient(150deg,#2f6fe0,#0b2a6b)", only:"duty"},
+  {k:"settings", n:"الإعدادات", bg:"linear-gradient(150deg,#4a4a55,#1e1e24)"}];
 const DOCK = [
-  {k:"msgs", n:"الرسائل", e:"💬", bg:"#22c55e"},
-  {k:"contacts", n:"الأسماء", e:"👤", bg:"#6b7280"}];
+  {k:"msgs", n:"الرسائل", bg:"linear-gradient(150deg,#2ecc71,#0f6b38)"},
+  {k:"contacts", n:"الأسماء", bg:"linear-gradient(150deg,#8a8f9c,#3b3f4a)"}];
 
 // ---------- البناء ----------
 document.body.insertAdjacentHTML("beforeend", `
@@ -746,7 +814,7 @@ const dutyKinds = () => { const r = roles(), k = [];
   if (r.some(x => ["ems","admin"].includes(x))) k.push("ems"); return k; };
 
 function icons() {
-  const ic = a => `<button class="ph-ic" data-a="${a.k}"><span class="i" style="background:${a.bg}">${a.e}<span class="bd" id="bd-${a.k}"></span></span><small>${a.n}</small></button>`;
+  const ic = a => `<button class="ph-ic" data-a="${a.k}"><span class="i" style="background:${a.bg}">${ICON[a.k]}<span class="bd" id="bd-${a.k}"></span></span><small>${a.n}</small></button>`;
   q("phGrid").innerHTML = APPS.filter(a => !a.only || onDuty()).map(ic).join("");
   q("phDock").innerHTML = DOCK.map(ic).join("");
   document.querySelectorAll(".ph-ic").forEach(b => b.onclick = () => open(b.dataset.a));
@@ -821,7 +889,7 @@ function open(k) {
   cur = k; thread = null;
   if (needLogin()) return;
   ({ x: openX, insta: openInsta, tiktok: openTT, bank: openBank, "911": open911, reports: openReports,
-     settings: openSettings, msgs: openMsgs, contacts: openContacts })[k]();
+     settings: openSettings, msgs: openMsgs, contacts: openContacts, gov: openGov, taxi: openTaxi })[k]();
 }
 
 // ---------- السوشال ----------
@@ -998,13 +1066,15 @@ const SN = { open: "⏳ ينتظر", claimed: "✋ مستلم", closed: "✅ م�
 async function open911() {
   const { data } = await SB.from("reports").select("*").eq("reporter_id", me.discord_id).order("created_at", { ascending: false }).limit(10);
   let kind = "police";
-  screen("الطوارئ 911", `<div class="em"><button class="on" data-k="police">🚓<br>الشرطة</button><button data-k="ems">🚑<br>الإسعاف</button></div>
+  screen("الطوارئ 911", `<div class="em"><button class="on" data-k="police">🚓<br>الشرطة</button><button data-k="ems">🚑<br>الإسعاف</button>
+    <button data-stolen="1" style="grid-column:span 2;border-color:#6b5313;background:rgba(242,193,78,.08)">🚗 سرقة مركبة</button></div>
     <input class="ph-in" id="rPlace" maxlength="200" placeholder="📍 وين مكانك؟ (مثال: جنب بنك فليكا، داون تاون)">
     <textarea class="ph-ta" id="rDet" maxlength="600" placeholder="وش صاير؟ (اختياري)"></textarea>
     <button class="ph-btn" id="rGo" style="width:100%">🚨 أرسل البلاغ</button>
     <h4 style="margin:18px 0 8px">بلاغاتي</h4>
     ${(data || []).map(r => `<div class="rp"><div class="t"><b>${KN[r.kind]}</b><span class="st ${r.status}">${SN[r.status]}${r.claimed_name ? " • " + E(r.claimed_name) : ""}</span></div>
       <p>📍 ${E(r.place)}</p><small style="color:var(--dim)">قبل ${ago(r.created_at)}</small></div>`).join("") || `<p class="ph-hint" style="padding:10px">ما سويت بلاغات</p>`}`);
+  body.querySelector("[data-stolen]").onclick = () => refreshPlayer().then(() => stolenForm(null, open911));
   body.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { kind = b.dataset.k;
     body.querySelectorAll("[data-k]").forEach(x => x.classList.toggle("on", x === b)); });
   q("rGo").onclick = async () => { const place = q("rPlace").value.trim(); if (!place) return alert("اكتب مكانك");
@@ -1052,6 +1122,195 @@ function openSettings() {
   };
 }
 
+// ---------- 🔢 اللوحة ----------
+const PL_EN = {"ا":"A","ب":"B","ح":"J","د":"D","ر":"R","س":"S","ص":"X","ط":"T","ع":"E","ق":"G","ك":"K","ل":"L","م":"Z","ن":"N","ه":"H","و":"U","ى":"V"};
+const PL_AR = d => String(d).replace(/\d/g, x => "٠١٢٣٤٥٦٧٨٩"[x]);
+function plateHtml(l, d, cls = "") {
+  const ls = String(l || "").split(" ").filter(Boolean).reverse(), ds = String(d || "").split("");
+  const sp = a => a.map(x => `<span>${E(x)}</span>`).join("");
+  return `<div class="lcp ${cls}"><div class="n"><div class="r">${sp(ds.map(PL_AR))}</div><div class="r">${sp(ds)}</div></div>
+    <div class="t"><div class="r">${sp(ls)}</div><div class="r">${sp(ls.map(c => PL_EN[c] || "?"))}</div></div>
+    <div class="s"><img src="crown.jpg" alt=""><span>LEGEND</span><span>CITY</span></div></div>`;
+}
+const plateTxt = (l, d) => `${d} ${String(l).split(" ").reverse().map(c => PL_EN[c] || "?").join("")}`;
+async function doAct(btn, action, f, after) {
+  if (!window.LC_ACT) return alert("سجّل دخول من الموقع أول");
+  const t = btn ? btn.textContent : ""; if (btn) { btn.disabled = true; btn.textContent = "⏳ ..."; }
+  try { const r = await window.LC_ACT(action, f); toast(`<b>${E(r)}</b>`); after && after(); }
+  catch (e) { alert("❌ " + e.message); }
+  if (btn) { btn.disabled = false; btn.textContent = t; }
+}
+async function refreshPlayer() { const { data } = await SB.from("players").select("*").maybeSingle(); if (data) player = data; return player; }
+
+// ================= 🏛️ مُعتمد =================
+async function openGov() {
+  await refreshPlayer();
+  const p = player || {}, g = p.gov || {}, ch = (p.characters || [])[0] || {};
+  const { data: au } = await SB.from("auctions").select("id").eq("status", "active");
+  const inT = (p.transfers || []).filter(t => t.dir === "in" && t.status === "pending").length;
+  const sv = (k, e, n, b) => `<button class="gv-s" data-g="${k}"><b>${e}</b>${n}${b ? `<i class="${b[1] || ""}">${b[0]}</i>` : ""}</button>`;
+  screen("مُعتمد", `<div class="gv-hero"><img src="${E(p.avatar || "crown.jpg")}" alt=""><div><small>هلا وغلا 👋</small>
+      <b>${E(((ch.first_name || "") + " " + (ch.last_name || "")).trim() || p.name || "")}</b><small dir="ltr">${E(ch.id_number || "")}</small></div></div>
+    <div class="gv-grid">${sv("id", "🪪", "هويتي")}${sv("cars", "🚗", "مركباتي", (p.vehicles || []).length ? [(p.vehicles || []).length] : null)}
+      ${sv("auc", "🔢", "اللوحات المميزة", (au || []).length ? ["مزاد", "gold"] : null)}${sv("tr", "🔄", "نقل ملكية", inT ? [inT] : null)}
+      ${sv("fines", "🧾", "المخالفات", g.fines_open ? [g.fines_open] : null)}${sv("rec", "📜", "سجلّي")}</div>
+    ${g.fines_open ? `<div class="gv-al">⚠️ <b>عليك مخالفة غير مسددة</b><br><small>سددها خلال يومين وإلا يتجمد حسابك البنكي 🔒</small></div>` : ""}
+    ${g.frozen ? `<div class="gv-al">🧊 <b>حسابك البنكي مجمّد</b><br><small>راجع وزارة العدل</small></div>` : ""}
+    ${g.jailed ? `<div class="gv-al">⛓️ <b>أنت مسجون</b> ${g.life ? "مؤبد" : ""}</div>` : ""}
+    ${(au || []).length ? `<div class="gv-al gold">🔨 <b>فيه ${(au || []).length} مزاد لوحات شغال الحين</b></div>` : ""}`);
+  const M = { id: govId, cars: govCars, auc: govAuc, tr: govTr, fines: govFines, rec: govRec };
+  body.querySelectorAll("[data-g]").forEach(b => b.onclick = () => M[b.dataset.g]());
+}
+function govId() {
+  const p = player || {}, cs = p.characters || [], g = p.gov || {};
+  screen("هويتي", (cs.map(c => `<div class="gv-id"><div class="h"><div><b>LEGEND CITY</b><br><small>بطاقة الهوية الرقمية</small></div><img src="crown.jpg" alt=""></div>
+      <div class="row"><div class="ph" ${p.avatar ? `style="background-image:url('${E(p.avatar)}')"` : ""}></div><dl>
+      <div><dt>الاسم</dt><dd>${E((c.first_name || "") + " " + (c.last_name || ""))}</dd></div>
+      ${c.birth || c.dob ? `<div><dt>تاريخ الميلاد</dt><dd>${E(c.birth || c.dob)}</dd></div>` : ""}
+      ${c.city ? `<div><dt>المدينة</dt><dd>${E(c.city)}</dd></div>` : ""}<div><dt>الشخصية</dt><dd>#${E(c.slot)}</dd></div></dl></div>
+      <div class="idn">${E(c.id_number || "LC")}</div></div>`).join("") || `<p class="ph-hint">ما عندك هوية. سوّها من الديسكورد 🪪</p>`) +
+    `<div class="gv-list"><div><span>الحالة</span><b style="color:${g.jailed ? "var(--red2)" : "var(--green)"}">${g.jailed ? "⛓️ مسجون" : "✅ سارية"}</b></div>
+     <div><span>المركبات المسجلة</span><b>${(p.vehicles || []).length}</b></div><div><span>الحساب البنكي</span><b>${g.frozen ? "🧊 مجمد" : "✅ نشط"}</b></div></div>`,
+    { back: openGov });
+}
+function govCars() {
+  const p = player || {}, vs = p.vehicles || [], sp = p.spare_plates || [];
+  const ST = { ok: ["● سليمة", "ok"], stolen: ["● مسروقة", "bad"], impounded: ["● محجوزة", "warn"] };
+  screen("مركباتي", (sp.length ? `<div class="gv-al gold">🏆 عندك <b>${sp.length}</b> لوحة مميزة جاهزة للتركيب<div class="gv-sp">${sp.map(x => plateHtml(x.l, x.d, "sm")).join("")}</div></div>` : "") +
+    (vs.map((v, i) => `<div class="gv-car"><div class="img" ${v.image ? `style="background-image:url('${E(v.image)}')"` : ""}>
+      <span class="st ${ST[v.status] ? ST[v.status][1] : ""}">${ST[v.status] ? ST[v.status][0] : E(v.status)}</span>${v.special ? `<span class="vip">★ لوحة مميزة</span>` : ""}</div>
+      <div class="in"><h4>${E(v.name)}</h4><div class="pl">${plateHtml(v.l, v.d)}</div>
+      <div class="meta"><div>الشراء<b>${v.at ? new Date(v.at).toLocaleDateString("en-GB") : "-"}</b></div><div>السعر<b>${$m(v.price)}</b></div></div>
+      <div class="ph-row" style="margin-top:8px;flex-wrap:wrap">${v.status === "stolen" ? `<button class="ph-btn ok" data-found="${i}">✅ لقيتها</button>` : `<button class="ph-btn g" data-steal="${i}">🚨 بلّغ سرقة</button>`}
+      ${sp.length ? `<button class="ph-btn gold" data-plate="${i}">🔢 ركّب لوحة مميزة</button>` : ""}</div></div></div>`).join("")
+      || `<p class="ph-hint">ما عندك مركبات 🚗<br>اشتر من معرض السيارات في الديسكورد، وتنسجل هنا مع لوحتها</p>`), { back: openGov });
+  body.querySelectorAll("[data-found]").forEach(b => b.onclick = () => doAct(b, "vehicle_found", { arg: vs[b.dataset.found].name }, () => refreshPlayer().then(govCars)));
+  body.querySelectorAll("[data-steal]").forEach(b => b.onclick = () => stolenForm(vs[b.dataset.steal].name, govCars));
+  body.querySelectorAll("[data-plate]").forEach(b => b.onclick = () => {
+    const v = vs[b.dataset.plate];
+    screen("تركيب لوحة", `<p style="margin-bottom:10px">اختر اللوحة لـ <b>${E(v.name)}</b></p>` + sp.map((x, j) =>
+      `<button class="gv-pick" data-j="${j}">${plateHtml(x.l, x.d)}</button>`).join("") +
+      `<p class="ph-hint" style="padding:10px">${v.special ? "لوحتها المميزة الحالية ترجع لك" : "لوحتها العادية الحالية تنحذف"}</p>`, { back: govCars });
+    body.querySelectorAll("[data-j]").forEach(x => x.onclick = () => doAct(null, "set_plate", { arg: v.name, reason: sp[x.dataset.j].l + "|" + sp[x.dataset.j].d }, () => refreshPlayer().then(govCars)));
+  });
+}
+let aucTimer = null;
+async function govAuc() {
+  const { data } = await SB.from("auctions").select("*").order("ends_at", { ascending: true }).limit(30);
+  const rows = data || [], live = rows.filter(a => a.status === "active"), done = rows.filter(a => a.status === "ended").slice(-5).reverse();
+  const tl = t => { const s = Math.max(0, Math.round((new Date(t) - Date.now()) / 1000)); return [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(x => String(x).padStart(2, "0")); };
+  const minBid = a => a.top_bid ? a.top_bid + Math.max(10000, Math.floor(a.top_bid / 20)) : a.start_price;
+  screen("اللوحات المميزة", (live.map(a => { const [h, m, s] = tl(a.ends_at); const mine = me && a.top_bidder === me.discord_id;
+    return `<div class="gv-auc"><span class="tag">🔥 مزاد مباشر</span><div class="pl">${plateHtml(a.letters, a.digits, "big")}</div>
+      <small>${a.top_bid ? "أعلى سوم" : "يبدأ من"}</small><div class="bid">${$m(a.top_bid || a.start_price)}</div>
+      <small>${a.top_name ? "👤 " + E(a.top_name) + (mine ? " (أنت 😎)" : "") : "محد سام للحين"} • ${a.bids || 0} سوم</small>
+      <div class="tmr" data-end="${E(a.ends_at)}"><div><b>${h}</b><small>ساعة</small></div><div><b>${m}</b><small>دقيقة</small></div><div><b>${s}</b><small>ثانية</small></div></div>
+      <input class="ph-in" dir="ltr" inputmode="numeric" style="text-align:center" id="bid-${E(a.id)}" value="${minBid(a)}">
+      <button class="ph-btn gold" style="width:100%" data-bid="${E(a.id)}">💰 سوم</button></div>`; }).join("")
+    || `<p class="ph-hint">ما فيه مزادات الحين 🔨<br>تابع الديسكورد، المزاد الجاي قريب</p>`) +
+    (done.length ? `<h4 style="margin:14px 0 8px">🏆 آخر الفايزين</h4>` + done.map(a => `<div class="gv-win">${plateHtml(a.letters, a.digits, "sm")}<div><b>${E(a.winner_name || "-")}</b><small>${$m(a.top_bid)}</small></div></div>`).join("") : ""),
+    { back: openGov });
+  body.querySelectorAll("[data-bid]").forEach(b => b.onclick = () => {
+    const v = (q("bid-" + b.dataset.bid).value || "").replace(/\D/g, "");
+    if (!v) return; if (!confirm(`تسوم ${$m(+v)}؟\nلو فزت تنسحب من بنكك`)) return;
+    doAct(b, "bid", { arg: b.dataset.bid, reason: v }, () => setTimeout(govAuc, 1200)); });
+  clearInterval(aucTimer);
+  aucTimer = setInterval(() => { if (title.textContent !== "اللوحات المميزة") return clearInterval(aucTimer);
+    body.querySelectorAll("[data-end]").forEach(el => { const [h, m, s] = tl(el.dataset.end); el.querySelectorAll("b").forEach((x, i) => x.textContent = [h, m, s][i]); }); }, 1000);
+}
+function govTr() {
+  const p = player || {}, vs = p.vehicles || [], tr = p.transfers || [];
+  const SN = { pending: ["⏳ ينتظر", "claimed"], done: ["✅ تم", "closed"], rejected: ["❌ مرفوض", "open"], cancelled: ["🗑️ ملغي", "open"], expired: ["⌛ انتهى", "open"] };
+  screen("نقل ملكية", tr.filter(t => t.dir === "in" && t.status === "pending").map(t => `<div class="gv-req"><b>🔄 طلب نقل ملكية</b>
+      <p><b>${E(t.other)}</b> يبي يبيعك <b>${E(t.car)}</b> بـ <b style="color:var(--gold)">${$m(t.price)}</b></p>
+      <div class="ph-row"><button class="ph-btn ok" data-ok="${E(t.id)}">✅ موافق وادفع</button><button class="ph-btn g" data-no="${E(t.id)}">❌ رفض</button></div></div>`).join("") +
+    (vs.length ? `<h4 style="margin:6px 0 8px">بيع مركبة</h4>
+      <label class="gv-l">المركبة</label><select class="ph-in" id="tCar">${vs.map(v => `<option>${E(v.name)}</option>`).join("")}</select>
+      <label class="gv-l">رقم جوال المشتري أو الآيدي</label><input class="ph-in" id="tTo" dir="ltr" inputmode="numeric" placeholder="05xxxxxxxx">
+      <label class="gv-l">سعر البيع</label><input class="ph-in" id="tPr" dir="ltr" inputmode="numeric" placeholder="0">
+      <button class="ph-btn" id="tGo" style="width:100%">📩 إرسال طلب النقل</button>` : `<p class="ph-hint">ما عندك مركبات تبيعها</p>`) +
+    (tr.length ? `<h4 style="margin:16px 0 8px">الطلبات</h4>` + tr.slice().reverse().map(t => `<div class="rp"><div class="t"><b>${t.dir === "out" ? "📤 بيع" : "📥 شراء"} ${E(t.car)}</b>
+      <span class="st ${SN[t.status] ? SN[t.status][1] : ""}">${SN[t.status] ? SN[t.status][0] : E(t.status)}</span></div>
+      <p>${t.dir === "out" ? "إلى" : "من"} ${E(t.other)} • ${$m(t.price)}</p>${t.dir === "out" && t.status === "pending" ? `<button class="ph-btn g" data-no="${E(t.id)}">إلغاء</button>` : ""}</div>`).join("") : ""),
+    { back: openGov });
+  const re = () => setTimeout(() => refreshPlayer().then(govTr), 800);
+  if (q("tGo")) q("tGo").onclick = () => { const to = q("tTo").value.trim(), pr = q("tPr").value.replace(/\D/g, "") || "0";
+    if (!to) return alert("اكتب رقم المشتري"); doAct(q("tGo"), "transfer_offer", { arg: q("tCar").value, target_id: to, reason: pr }, re); };
+  body.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => confirm("تشتريها وتنسحب الفلوس من بنكك؟") && doAct(b, "transfer_accept", { arg: b.dataset.ok }, re));
+  body.querySelectorAll("[data-no]").forEach(b => b.onclick = () => doAct(b, "transfer_reject", { arg: b.dataset.no }, re));
+}
+async function govFines() {
+  const { data } = await SB.from("fines").select("*").eq("uid", me.discord_id).order("created_at", { ascending: false }).limit(20);
+  const rows = data || [], open = rows.filter(f => f.status === "unpaid");
+  const FS = { unpaid: ["غير مسددة", "open"], appeal: ["في المحكمة", "claimed"], paid: ["مسددة ✓", "closed"], cancelled: ["ملغية", "closed"] };
+  screen("المخالفات", `<div class="gv-sum"><div><small>المطلوب سداده</small><b>${$m(open.reduce((s, f) => s + (+f.amount || 0), 0))}</b></div></div>` +
+    (rows.map(f => `<div class="rp"><div class="t"><b>${E(f.name)}</b><span class="st ${FS[f.status] ? FS[f.status][1] : ""}">${FS[f.status] ? FS[f.status][0] : E(f.status)}</span></div>
+      <p>${E(f.sector || "")} ${f.officer ? "• " + E(f.officer) : ""} • ${$m(f.amount)}</p><small style="color:var(--dim)">${ago(f.created_at)}</small>
+      ${f.status === "unpaid" ? `<div class="ph-row" style="margin-top:8px"><button class="ph-btn" data-pay="${E(f.id)}">💳 سداد ${$m(f.amount)}</button><button class="ph-btn g" data-app="${E(f.id)}">⚖️ اعتراض</button></div>` : ""}</div>`).join("")
+      || `<p class="ph-hint">ما عليك مخالفات ✅</p>`), { back: openGov });
+  const re = () => setTimeout(govFines, 800);
+  body.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => confirm("تسدد من بنكك؟") && doAct(b, "pay_fine", { arg: b.dataset.pay }, re));
+  body.querySelectorAll("[data-app]").forEach(b => b.onclick = () => { const r = prompt("سبب الاعتراض؟ (يوصل للمحكمة)");
+    if (r && r.trim().length >= 5) doAct(b, "appeal_fine", { arg: b.dataset.app, reason: r.trim() }, re); else if (r !== null) alert("اكتب سبب أوضح"); });
+}
+function govRec() {
+  const p = player || {}, rec = (p.record || []).slice().reverse(), g = p.gov || {};
+  const col = n => /سجن|انقبض|هرب|مزورة/.test(n) ? "" : /انقبل|فاز|ملغية/.test(n) ? "g" : "y";
+  screen("سجلّي", `<div class="gv-list" style="margin-bottom:14px"><div><span>الحالة</span><b style="color:${rec.length ? "var(--gold)" : "var(--green)"}">${rec.length ? "⚠️ عليه سوابق" : "✅ نظيف"}</b></div>
+      <div><span>عدد القضايا</span><b>${rec.length}</b></div><div><span>السجن</span><b style="color:${g.jailed ? "var(--red2)" : "var(--green)"}">${g.jailed ? "⛓️ مسجون" : "✅ حر"}</b></div></div>
+    <div class="gv-tl">${rec.map(r => `<div class="ev ${col(r.n || "")}">${E(r.n)}<small>${r.t ? new Date(r.t).toLocaleString("ar-SA-u-ca-gregory", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</small></div>`).join("")
+      || `<p class="ph-hint">سجلك نظيف ✅</p>`}</div>`, { back: openGov });
+}
+function stolenForm(car, back) {
+  const vs = (player && player.vehicles) || [];
+  if (!vs.length) return screen("سرقة مركبة", `<p class="ph-hint">ما عندك مركبات مسجلة 🚗</p>`, { back });
+  screen("🚗 سرقة مركبة", `<label class="gv-l">المركبة المسروقة</label><select class="ph-in" id="sCar">${vs.map(v => `<option ${v.name === car ? "selected" : ""}>${E(v.name)}</option>`).join("")}</select>
+    <label class="gv-l">آخر مكان شفتها فيه</label><input class="ph-in" id="sPl" maxlength="200" placeholder="مثال: قدام بيتي في روكفورد">
+    <button class="ph-btn" id="sGo" style="width:100%">🚨 بلّغ عن السرقة</button>
+    <p class="ph-hint" style="padding:12px">المركبة تتحول <b style="color:var(--red2)">مسروقة</b> في مُعتمد و MDT، وأي عسكري يكتب اللوحة يعرف إنها مسروقة 🔍</p>`, { back });
+  q("sGo").onclick = () => { const pl = q("sPl").value.trim(); if (pl.length < 3) return alert("اكتب المكان");
+    doAct(q("sGo"), "report_stolen", { arg: q("sCar").value, reason: pl }, () => refreshPlayer().then(back)); };
+}
+
+// ================= 🚕 تكسي LC =================
+let ride = null;
+async function openTaxi() {
+  const { data } = await SB.from("taxi_rides").select("*").eq("rider_id", me.discord_id).order("id", { ascending: false }).limit(1);
+  ride = (data || [])[0];
+  if (ride && ["open", "accepted", "arrived"].includes(ride.status)) return taxiStatus();
+  screen("تكسي LC", `<div class="tx-map"><span style="top:45%;left:55%">📍</span><span style="top:22%;left:30%">🏁</span><span style="top:62%;left:35%">🚕</span><span style="top:34%;left:72%">🚕</span></div>
+    <div class="tx-sheet"><label class="gv-l">📍 مكانك</label><input class="ph-in" id="xFrom" maxlength="200" placeholder="مثال: داون تاون — جنب بنك فليكا">
+    <label class="gv-l">🏁 وين تبي تروح؟</label><input class="ph-in" id="xTo" maxlength="200" placeholder="مثال: المطار">
+    <label class="gv-l">ملاحظة للسواق (اختياري)</label><input class="ph-in" id="xNote" maxlength="300">
+    <button class="ph-btn taxi" id="xGo" style="width:100%">🚕 اطلب تكسي</button></div>`, { full: true });
+  q("xGo").onclick = async () => { const f = q("xFrom").value.trim(), t = q("xTo").value.trim();
+    if (f.length < 2 || t.length < 2) return alert("اكتب مكانك ووين تبي تروح");
+    q("xGo").disabled = true;
+    const { error } = await SB.from("taxi_rides").insert({ from_place: f, to_place: t, note: q("xNote").value.trim() || null, rider_name: me.name });
+    if (error) { q("xGo").disabled = false; return alert("ما انرسل: " + error.message); }
+    openTaxi(); };
+}
+function taxiStatus() {
+  const r = ride, S = { open: "⏳ ندوّر لك سواق...", accepted: "🚕 السواق جايك الحين", arrived: "📍 وصلت! ادفع الأجرة" };
+  screen("تكسي LC", `<div class="tx-st"><div class="big">${r.status === "open" ? "🔎" : r.status === "accepted" ? "🚕" : "🏁"}</div><b>${S[r.status]}</b>
+    <p>📍 ${E(r.from_place)}<br>🏁 ${E(r.to_place)}</p></div>
+    ${r.driver_name ? `<div class="tx-drv"><div class="av">🚕</div><div><b>${E(r.driver_name)}</b><small>سواق تكسي LC</small></div></div>` : ""}
+    ${r.status === "arrived" ? `<div class="gv-req" style="text-align:center"><b>💵 الأجرة: ${$m(r.fare)}</b><button class="ph-btn ok" id="xPay" style="width:100%;margin-top:8px">💳 دفع من البنك</button></div>` : ""}
+    ${r.status !== "arrived" ? `<button class="ph-btn g" id="xCancel" style="width:100%;margin-top:12px">❌ إلغاء الطلب</button>` : ""}
+    <p class="ph-hint" style="padding:12px">يتحدث لحاله 🔄</p>`);
+  if (q("xPay")) q("xPay").onclick = () => doAct(q("xPay"), "taxi_pay", { arg: String(r.id) }, () => setTimeout(openTaxi, 800));
+  if (q("xCancel")) q("xCancel").onclick = () => confirm("تلغي الطلب؟") && doAct(q("xCancel"), "taxi_cancel", { arg: String(r.id) }, () => setTimeout(openTaxi, 800));
+}
+try { SB.channel("lc-gov")
+  .on("postgres_changes", { event: "UPDATE", schema: "public", table: "taxi_rides" }, x => {
+    const r = x.new; if (!me || r.rider_id !== me.discord_id) return;
+    if (r.status === "accepted") toast(`<b>🚕 ${E(r.driver_name)} قبل طلبك</b>جايك الحين`, () => { wrap.classList.add("open"); cur = "taxi"; openTaxi(); });
+    if (r.status === "arrived") toast(`<b>📍 وصلت!</b>الأجرة ${$m(r.fare)}`, () => { wrap.classList.add("open"); cur = "taxi"; openTaxi(); });
+    if (cur === "taxi") openTaxi(); })
+  .on("postgres_changes", { event: "*", schema: "public", table: "auctions" }, () => { if (title.textContent === "اللوحات المميزة") govAuc(); })
+  .subscribe(); } catch (e) {}
+
+
 // ---------- المباشر ----------
 try { SB.channel("lc-phone")
   .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, async x => {
@@ -1077,7 +1336,7 @@ try { SB.channel("lc-phone")
     if (cur === x.new.app && x.new.author_id !== me?.discord_id) toast(`<b>✨ منشور جديد</b>اضغط للتحديث`, () => open(cur)); })
   .subscribe(); } catch (e) { console.warn("live off", e); }
 
-try { SB.auth.onAuthStateChange((_e, s) => { if ((s && s.user.id) !== (session && session.user.id)) boot(s); }); } catch (e) {}
+try { SB.auth.onAuthStateChange((_e, s) => { if ((s && s.user.id) !== (session && session.user.id)) { session = s; setTimeout(() => boot(s), 0); } }); } catch (e) {}
 document.addEventListener("keydown", e => { if (e.key === "Escape" && wrap.classList.contains("open")) q("phClose").onclick(); });
 icons();
 })();
