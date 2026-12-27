@@ -590,6 +590,7 @@ footer b{color:#fff}
 .sbtn.g{background:#2a2a32}.sbtn:disabled{opacity:.5}
 .mdtlink{display:none;background:#1f3a8a!important;color:#fff!important}
 .mdtlink.on{display:inline-block}
+.soclink{background:linear-gradient(135deg,#3a2a00,#8a6a1a)!important;color:#ffe9a8!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -599,7 +600,7 @@ footer b{color:#fff}
   <a class="logo" href="#top"><img src="crown.jpg" alt=""><span><b>LC</b> Legend City</span></a>
   <div class="links" id="links">
     <a href="#live">مباشر</a><a href="#account">حسابي</a><a href="#start">كيف تبدأ</a><a href="#systems">الأنظمة</a><a href="#sectors">القطاعات</a>
-    <a href="#territory">السيطرة</a><a href="#shop">المتجر</a><a href="#codes">أكواد الراديو</a><a href="#rules">القوانين</a><a href="#wanted">المطلوبين</a><a href="mdt.html" class="mdtlink" id="mdtLink">🖥️ MDT</a><a href="#" onclick="document.getElementById('phFab').click();return false">📱 الجوال</a>
+    <a href="#territory">السيطرة</a><a href="#shop">المتجر</a><a href="#codes">أكواد الراديو</a><a href="#rules">القوانين</a><a href="#wanted">المطلوبين</a><a href="mdt.html" class="mdtlink" id="mdtLink">🖥️ MDT</a><a href="soc.html" class="mdtlink soclink" id="socLink">🦅 SOC</a><a href="#" onclick="document.getElementById('phFab').click();return false">📱 الجوال</a>
   </div>
   <button class="login" id="loginBtn">دخول بديسكورد</button>
   <button class="burger" id="burger" aria-label="القائمة">☰</button>
@@ -957,13 +958,14 @@ async function drawSectors(p) {
 }
 async function loadMe(session) {
   const btn = $("#loginBtn");
-  if (!session) { me = null; btn.textContent = "دخول بديسكورد"; $("#mdtLink").classList.remove("on"); drawAccount(null, null); drawSectors(null); return; }
+  if (!session) { me = null; btn.textContent = "دخول بديسكورد"; $("#mdtLink").classList.remove("on"); $("#socLink").classList.remove("on"); drawAccount(null, null); drawSectors(null); return; }
   const u = session.user, av = u.user_metadata.avatar_url;
   btn.innerHTML = `${av ? `<img src="${esc(av)}" alt="">` : ""}خروج`;
   const { data } = await sb.from("players").select("*").maybeSingle();
   me = data; drawAccount(data, u); drawSectors(data);
   const rl = (data && data.roles) || [];
   $("#mdtLink").classList.toggle("on", rl.some(r => ["lspd","soc","ems","chief","justice","admin"].includes(r)));
+  $("#socLink").classList.toggle("on", rl.some(r => ["soc1","soc2","soc3"].includes(r)));
   try { const go = localStorage.getItem("lc_after_login"); if (go) { localStorage.removeItem("lc_after_login"); location.replace(go); } } catch (e) {}
 }
 if (sb) {
@@ -2179,6 +2181,7 @@ const REAL2 = {
 Object.assign(REAL, REAL2);
 Object.assign(A, REAL2);
 document.getElementById("lg-sh").parentNode.insertAdjacentHTML("beforeend", RDEF2);
+Object.assign(A, window.LC_ART_OVERRIDE || {}); Object.keys(window.LC_ART_OVERRIDE || {}).forEach(k => REAL[k] = 1);
 
 const M = { "✅":"check","✓":"check","✔":"check","👌":"check","❌":"cross","⛔":"ban","🚫":"ban","🚨":"siren","🔥":"fire","⚖":"scale","⏳":"hourglass","⌛":"hourglass",
   "📍":"pin","👁":"eye","🚗":"car","🚙":"car","📝":"memo","✏":"memo","📋":"clipboard","🗂":"folder","⛓":"chain","🔒":"lock","🔐":"lock","🔓":"unlock","🦅":"eagle",
